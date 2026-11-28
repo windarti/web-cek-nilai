@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan — Kelas VII — Bab 1: Bilangan</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f4f7fb; color: #1c2733; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(31,59,99,.10); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 2px; color: #1f3b63; }
+  .sub { font-size: 15px; color: #41546b; margin: 0 0 6px; }
+  .note { font-size: 13px; color: #5b6b7d; margin: 0; }
+  label.nama { display: block; font-size: 13px; color: #41546b; margin: 10px 0 4px; }
+  input[type=text] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #c9d4e2; border-radius: 8px; }
+  .q { margin: 0 0 16px; }
+  .q p { font-size: 16px; margin: 0 0 8px; line-height: 1.45; }
+  .q .num { font-weight: 700; color: #1f3b63; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border: 1px solid #dbe4f0; border-radius: 10px; margin: 0 0 7px; cursor: pointer; font-size: 15px; line-height: 1.4; }
+  .opt input { margin-top: 3px; flex: none; }
+  .opt:has(input:checked) { border-color: #1f3b63; background: #eef3fa; }
+  button { width: 100%; padding: 14px; font-size: 17px; font-weight: 700; color: #fff; background: #1f3b63; border: 0; border-radius: 12px; cursor: pointer; }
+  button:disabled { background: #93a5bb; }
+  #hasil { display: none; text-align: center; }
+  #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Tugas Susulan — Kelas VII</h1>
+    <p class="sub">Bab 1: Bilangan</p>
+    <p class="note">Menggantikan: Tugas 1 (Urutan Bilangan), Tugas 3 (Operasi Bilangan Bulat), Tugas 4 (FPB dan KPK)</p>
+    <label class="nama" for="nama">Nama kamu</label>
+    <input type="text" id="nama" autocomplete="name" placeholder="Tulis nama lengkapmu">
+  </div>
+  <div class="card" id="soalbox"></div>
+  <div class="card" id="hasil">
+    <p class="sub">Nilaimu</p>
+    <div id="skor">0</div>
+    <p id="benar" class="kecil"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <button id="selesai">Selesai — Lihat Nilai</button>
+</div>
+<iframe name="kirim" style="display:none"></iframe>
+<script>
+const SOAL = [{"tanya": "Urutan bilangan −5, 3, −2, 0, 7 dari yang terkecil adalah …", "opsi": ["−5, −2, 0, 3, 7", "−2, −5, 0, 3, 7", "−5, −2, 3, 0, 7", "7, 3, 0, −2, −5"], "kunci": 0}, {"tanya": "Hasil dari −12 + 7 − (−5) adalah …", "opsi": ["−10", "−14", "10", "0"], "kunci": 3}, {"tanya": "Hasil dari 15 − (−8) × 2 adalah …", "opsi": ["46", "−1", "31", "14"], "kunci": 2}, {"tanya": "Hasil dari −6 × (−4) : 3 adalah …", "opsi": ["−8", "8", "72", "−72"], "kunci": 1}, {"tanya": "Suhu di puncak gunung pada malam hari −4°C. Pagi harinya suhu naik 9°C. Suhu pada pagi hari adalah …", "opsi": ["−13°C", "13°C", "5°C", "−5°C"], "kunci": 2}, {"tanya": "FPB dari 24 dan 36 adalah …", "opsi": ["12", "6", "18", "72"], "kunci": 0}, {"tanya": "KPK dari 12 dan 18 adalah …", "opsi": ["6", "54", "216", "36"], "kunci": 3}, {"tanya": "FPB dari 48 dan 60 adalah …", "opsi": ["6", "20", "12", "24"], "kunci": 2}, {"tanya": "KPK dari 8, 12, dan 20 adalah …", "opsi": ["120", "40", "80", "240"], "kunci": 0}, {"tanya": "Lampu A menyala setiap 6 detik dan lampu B setiap 8 detik. Kedua lampu menyala bersama setiap …", "opsi": ["12 detik", "24 detik", "14 detik", "48 detik"], "kunci": 1}];
+const KELAS = "VII";
+const BAB = "Bab 1 — Bilangan";
+const FORM = {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", "entry_nama": "entry.946061816", "entry_kelas": "", "entry_bab": "", "entry_nilai": "entry.219594803"};
+const params = new URLSearchParams(location.search);
+const namaEl = document.getElementById('nama');
+if (params.get('nama')) namaEl.value = params.get('nama');
+const box = document.getElementById('soalbox');
+const huruf = ['A','B','C','D'];
+SOAL.forEach((s, i) => {
+  const d = document.createElement('div');
+  d.className = 'q';
+  let h = '<p><span class="num">' + (i+1) + '.</span> ' + s.tanya + '</p>';
+  s.opsi.forEach((o, j) => {
+    h += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"><span><b>' + huruf[j] + '.</b> ' + o + '</span></label>';
+  });
+  d.innerHTML = h;
+  box.appendChild(d);
+});
+document.getElementById('selesai').addEventListener('click', () => {
+  const nama = namaEl.value.trim();
+  if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
+  let benar = 0, kosong = 0;
+  SOAL.forEach((s, i) => {
+    const pilih = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!pilih) kosong++;
+    else if (parseInt(pilih.value, 10) === s.kunci) benar++;
+  });
+  if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap selesai?')) return;
+  const nilai = benar * 10;
+  document.getElementById('skor').textContent = nilai;
+  document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + SOAL.length + ' soal.';
+  document.getElementById('hasil').style.display = 'block';
+  document.getElementById('selesai').disabled = true;
+  document.getElementById('selesai').textContent = 'Sudah terkirim';
+  if (FORM.form_url) {
+    const f = document.createElement('form');
+    f.method = 'POST'; f.action = FORM.form_url; f.target = 'kirim';
+    const isian = {};
+    isian[FORM.entry_nama] = 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama;
+    isian[FORM.entry_kelas] = KELAS;
+    isian[FORM.entry_bab] = BAB;
+    isian[FORM.entry_nilai] = nilai;
+    Object.entries(isian).forEach(([k, v]) => {
+      if (!k) return;
+      const inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = v;
+      f.appendChild(inp);
+    });
+    document.body.appendChild(f);
+    f.submit();
+  }
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
