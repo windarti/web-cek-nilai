@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan VIII-B — Tugas 5: Koordinat Kartesius</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
+  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #9db8e8; }
+  button.kecil2 { width: auto; padding: 9px 14px; font-size: 14px; background: #eef2f8; color: #1c2733; border: 1px solid #c4d0de; }
+  .tombol { display: flex; gap: 8px; margin: 10px 0; }
+  #petunjuk { font-size: 16px; font-weight: 600; margin: 8px 0; }
+  #kotakNama { display: none; background: #eef4ff; border: 1px solid #b9d2f5; border-radius: 10px; padding: 12px; margin: 10px 0; }
+  #kotakNama .baris { display: flex; gap: 8px; margin-top: 8px; }
+  #kotakNama input { flex: 1; }
+  #kotakNama button { width: auto; padding: 11px 18px; }
+  #hasil { display: none; text-align: center; }
+  #nilai { font-size: 44px; font-weight: 800; color: #2563eb; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .benar { color: #1a7f37; } .salah { color: #c0392b; }
+
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  input { min-width: 0; }
+  .wrap, .card { max-width: 100%; }
+</style></head><body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Koordinat Kartesius</h1>
+    <p class="sub">Menggantikan: Tugas 5 (Koordinat kartesius) · Kelas VIII-B</p>
+    <label>Nama kamu<br><input type="text" id="nama" placeholder="Tulis nama lengkap"></label>
+  </div>
+  <div class="card" id="soalbox">
+    <p>Diketahui titik <b>A(1, 2)</b>, <b>B(3, 4)</b>, dan <b>C(7, 4)</b>.</p>
+    <p>a. Gambarlah titik-titik tersebut pada bidang koordinat Kartesius.<br>
+       b. Gambarlah titik D sehingga ABCD menjadi bangun jajar genjang.<br>
+       c. Tentukan koordinat titik D.</p>
+    <p id="petunjuk">Ketuk pada bidang koordinat untuk meletakkan titik, lalu tulis namanya.</p>
+    <svg id="bidang" viewBox="0 0 400 308" style="width:100%;height:auto;display:block;touch-action:manipulation">
+<line x1="34" y1="278" x2="34" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="34" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">0</text>
+<line x1="78" y1="278" x2="78" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="78" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">1</text>
+<line x1="122" y1="278" x2="122" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="122" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">2</text>
+<line x1="166" y1="278" x2="166" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="166" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">3</text>
+<line x1="210" y1="278" x2="210" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="210" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">4</text>
+<line x1="254" y1="278" x2="254" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="254" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">5</text>
+<line x1="298" y1="278" x2="298" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="298" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">6</text>
+<line x1="342" y1="278" x2="342" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="342" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">7</text>
+<line x1="386" y1="278" x2="386" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="386" y="298" font-size="13" fill="#5b6b7d" text-anchor="middle">8</text>
+<line x1="34" y1="278" x2="386" y2="278" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="282" font-size="13" fill="#5b6b7d" text-anchor="end">0</text>
+<line x1="34" y1="234" x2="386" y2="234" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="238" font-size="13" fill="#5b6b7d" text-anchor="end">1</text>
+<line x1="34" y1="190" x2="386" y2="190" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="194" font-size="13" fill="#5b6b7d" text-anchor="end">2</text>
+<line x1="34" y1="146" x2="386" y2="146" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="150" font-size="13" fill="#5b6b7d" text-anchor="end">3</text>
+<line x1="34" y1="102" x2="386" y2="102" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="106" font-size="13" fill="#5b6b7d" text-anchor="end">4</text>
+<line x1="34" y1="58" x2="386" y2="58" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="62" font-size="13" fill="#5b6b7d" text-anchor="end">5</text>
+<line x1="34" y1="14" x2="386" y2="14" stroke="#d7dee8" stroke-width="1"/>
+<text x="24" y="18" font-size="13" fill="#5b6b7d" text-anchor="end">6</text>
+<line x1="34" y1="278" x2="386" y2="278" stroke="#33475c" stroke-width="2"/>
+<line x1="34" y1="278" x2="34" y2="14" stroke="#33475c" stroke-width="2"/>
+<text x="382" y="270" font-size="14" fill="#33475c" font-style="italic">x</text>
+<text x="42" y="26" font-size="14" fill="#33475c" font-style="italic">y</text>
+<g id="garis"></g><g id="titik2"></g><g id="sentuh"></g></svg>
+    <div id="kotakNama">
+      <label>Tulis nama titik ini (misalnya: A)</label>
+      <div class="baris"><input type="text" id="namaTitik" maxlength="12" placeholder="Nama titik"><button type="button" id="simpanTitik">Simpan</button></div>
+    </div>
+    <div class="tombol">
+      <button type="button" class="kecil2" id="ulangSatu">Ulangi titik terakhir</button>
+      <button type="button" class="kecil2" id="ulangSemua">Hapus semua</button>
+    </div>
+    <p style="margin:14px 0 6px"><b>c. Tentukan koordinat titik D.</b></p>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span>D (</span>
+      <input type="text" id="dX" inputmode="numeric" placeholder="x" style="flex:1;text-align:center">
+      <span>,</span>
+      <input type="text" id="dY" inputmode="numeric" placeholder="y" style="flex:1;text-align:center">
+      <span>)</span>
+    </div>
+    <button id="kirim" disabled style="margin-top:14px">Periksa &amp; Kirim Nilai</button>
+  </div>
+  <div class="card" id="hasil">
+    <div>Nilai kamu</div><div id="nilai">0</div>
+    <p id="rincian"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <iframe name="kirimframe" style="display:none"></iframe>
+</div>
+<script>
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '\u26a0\ufe0f Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaParam = params.get('nama');
+if (namaParam) document.getElementById('nama').value = namaParam;
+const FORM = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", entry_nama: "entry.946061816", entry_nilai: "entry.219594803" };
+const BENAR = { A: [1, 2], B: [3, 4], C: [7, 4], D: [5, 2] };
+const XMAX = 8, YMAX = 6, CELL = 44, PAD_L = 34, PAD_T = 14;
+let letak = {}; let urutanLetak = []; let menunggu = null;
+const NS = "http://www.w3.org/2000/svg";
+function px(x) { return PAD_L + x * CELL; }
+function py(y) { return PAD_T + (YMAX - y) * CELL; }
+function normalNama(s) {
+  s = s.trim().toUpperCase();
+  if (s.startsWith('TITIK ')) s = s.slice(6).trim();
+  return s;
+}
+function gambarUlang() {
+  const gT = document.getElementById('titik2'), gG = document.getElementById('garis');
+  gT.innerHTML = ''; gG.innerHTML = '';
+  const semua = Object.assign({}, letak);
+  if (menunggu) semua['?'] = menunggu;
+  Object.entries(semua).forEach(([t, pos]) => {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', px(pos[0])); c.setAttribute('cy', py(pos[1])); c.setAttribute('r', 7);
+    c.setAttribute('fill', t === '?' ? '#f59e0b' : '#2563eb'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 2);
+    gT.appendChild(c);
+    if (t !== '?') {
+      const tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('x', px(pos[0]) + 10); tx.setAttribute('y', py(pos[1]) - 8);
+      tx.setAttribute('font-size', 16); tx.setAttribute('font-weight', '700'); tx.setAttribute('fill', '#1c2733');
+      tx.textContent = t;
+      gT.appendChild(tx);
+    }
+  });
+  if (letak.A && letak.B && letak.C && letak.D) {
+    const pts = ['A','B','C','D','A'].map(t => px(letak[t][0]) + ',' + py(letak[t][1])).join(' ');
+    const pl = document.createElementNS(NS, 'polyline');
+    pl.setAttribute('points', pts); pl.setAttribute('fill', 'none');
+    pl.setAttribute('stroke', '#33475c'); pl.setAttribute('stroke-width', 2);
+    gG.appendChild(pl);
+  }
+  const petunjuk = document.getElementById('petunjuk');
+  if (menunggu) petunjuk.textContent = 'Tulis nama titik yang baru kamu letakkan.';
+  else if (Object.keys(letak).length < 4) petunjuk.textContent = 'Ketuk pada bidang koordinat untuk meletakkan titik, lalu tulis namanya.';
+  else petunjuk.textContent = 'Semua titik sudah diletakkan. Periksa lagi, lalu tekan tombol di bawah.';
+  document.getElementById('kotakNama').style.display = menunggu ? 'block' : 'none';
+  const cTerisi = document.getElementById('dX').value.trim() !== '' && document.getElementById('dY').value.trim() !== '';
+  document.getElementById('kirim').disabled = !(Object.keys(letak).length === 4 && !menunggu && cTerisi);
+}
+const gS = document.getElementById('sentuh');
+for (let x = 0; x <= XMAX; x++) for (let y = 0; y <= YMAX; y++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); c.setAttribute('r', 20);
+  c.setAttribute('fill', 'transparent'); c.style.cursor = 'pointer';
+  c.addEventListener('click', () => {
+    if (menunggu || Object.keys(letak).length >= 4) return;
+    menunggu = [x, y]; gambarUlang();
+    document.getElementById('namaTitik').value = '';
+    document.getElementById('namaTitik').focus();
+  });
+  gS.appendChild(c);
+}
+function simpanTitik() {
+  const t = normalNama(document.getElementById('namaTitik').value);
+  if (!t) { alert('Tulis nama titiknya dulu ya.'); return; }
+  if (letak[t]) { alert('Nama ' + t + ' sudah dipakai. Pakai nama lain ya.'); return; }
+  letak[t] = menunggu; urutanLetak.push(t); menunggu = null; gambarUlang();
+}
+document.getElementById('simpanTitik').addEventListener('click', simpanTitik);
+document.getElementById('namaTitik').addEventListener('keydown', e => { if (e.key === 'Enter') simpanTitik(); });
+document.getElementById('ulangSatu').addEventListener('click', () => {
+  if (menunggu) { menunggu = null; }
+  else if (urutanLetak.length) { delete letak[urutanLetak.pop()]; }
+  gambarUlang();
+});
+document.getElementById('ulangSemua').addEventListener('click', () => { letak = {}; urutanLetak = []; menunggu = null; gambarUlang(); });
+document.getElementById('dX').addEventListener('input', gambarUlang);
+document.getElementById('dY').addEventListener('input', gambarUlang);
+gambarUlang();
+document.getElementById('kirim').addEventListener('click', () => {
+  const nama = document.getElementById('nama').value.trim();
+  if (!nama) { alert('Tulis nama kamu dulu ya.'); return; }
+  sudahKirim = true;
+  let benar = 0; const rincian = [];
+  ['A','B','C','D'].forEach(t => {
+    const ok = letak[t] && letak[t][0] === BENAR[t][0] && letak[t][1] === BENAR[t][1];
+    if (ok) benar++;
+    rincian.push('<span class="' + (ok ? 'benar' : 'salah') + '">' + t + ': ' + (ok ? 'benar' : 'harusnya (' + BENAR[t][0] + ', ' + BENAR[t][1] + ')') + '</span>');
+  });
+  const cx = parseInt(document.getElementById('dX').value, 10), cy = parseInt(document.getElementById('dY').value, 10);
+  const cOk = cx === BENAR.D[0] && cy === BENAR.D[1];
+  if (cOk) benar++;
+  rincian.push('<span class="' + (cOk ? 'benar' : 'salah') + '">Koordinat D tertulis: ' + (cOk ? 'benar' : 'harusnya (' + BENAR.D[0] + ', ' + BENAR.D[1] + ')') + '</span>');
+  const nilai = benar * 20;
+  document.getElementById('nilai').textContent = nilai;
+  document.getElementById('rincian').innerHTML = rincian.join(' · ');
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  document.getElementById('soalbox').style.display = 'none';
+  const isian = {};
+  isian[FORM.entry_nama] = 'SUSULAN|VIII-B|Tugas 5 \u2014 Koordinat Kartesius|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : '');
+  isian[FORM.entry_nilai] = String(nilai);
+  const form = document.createElement('form');
+  form.method = 'POST'; form.action = FORM.url; form.target = 'kirimframe';
+  Object.entries(isian).forEach(([k, v]) => {
+    const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i);
+  });
+  document.body.appendChild(form); form.submit(); form.remove();
+});
+</script></body></html>
