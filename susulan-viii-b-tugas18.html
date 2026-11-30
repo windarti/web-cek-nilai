@@ -95,7 +95,7 @@
     if (cek1) benar++;
     if (cek2) benar++;
     if (cekHP) benar++;
-    const nilai = Math.round(benar / 3 * 100);
+    const nilai = Math.min(89, Math.round(benar / 3 * 100));
     const k = document.getElementById("k1");
     k.style.display = "block";
     k.innerHTML = (cekHP ? '<span class="benar">✔ Benar — HP = (4, 3)</span>' : '<span class="salah">✘ Kurang tepat. Jawaban yang benar: x = 4, y = 3, HP = (4, 3)</span>');

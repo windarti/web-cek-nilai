@@ -124,7 +124,7 @@ document.getElementById('kirim').addEventListener('click', () => {
   if (!nama) { alert('Tulis nama kamu dulu ya.'); return; }
   sudahKirim = true;
   let benar = nilaiSoal('a', S1, 'dom1', 'rng1', 'k1') + nilaiSoal('b', S2, 'dom2', 'rng2', 'k2a');
-  const nilai = Math.round(benar / 14 * 100);
+  const nilai = Math.min(89, Math.round(benar / 14 * 100));
   document.getElementById('nilai').textContent = nilai;
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';

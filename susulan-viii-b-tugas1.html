@@ -96,7 +96,7 @@ document.getElementById('selesai').addEventListener('click', () => {
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap selesai?')) return;
   sudahKirim = true;
-  const nilai = benar * 10;
+  const nilai = Math.min(89, benar * 10);
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + SOAL.length + ' soal.';
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '⚠️ Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }

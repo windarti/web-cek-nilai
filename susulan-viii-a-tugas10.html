@@ -195,7 +195,7 @@ document.getElementById('kirim').addEventListener('click', () => {
     k.innerHTML = '<span class="' + (semua ? 'benar' : 'salah') + '">' + (semua ? 'Benar!' : 'Jawaban yang benar: ' + j.x + ' satuan ke ' + j.ax + ' dan ' + j.y + ' satuan ke ' + j.ay + '.') + '</span>';
     k.style.display = 'block';
   });
-  const nilai = Math.round(benar / (JAWAB.length * 4) * 100);
+  const nilai = Math.min(89, Math.round(benar / (JAWAB.length * 4) * 100));
   document.getElementById('nilai').textContent = nilai;
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';

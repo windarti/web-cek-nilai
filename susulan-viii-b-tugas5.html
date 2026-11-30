@@ -209,7 +209,7 @@ document.getElementById('kirim').addEventListener('click', () => {
   const cOk = cx === BENAR.D[0] && cy === BENAR.D[1];
   if (cOk) benar++;
   rincian.push('<span class="' + (cOk ? 'benar' : 'salah') + '">Koordinat D tertulis: ' + (cOk ? 'benar' : 'harusnya (' + BENAR.D[0] + ', ' + BENAR.D[1] + ')') + '</span>');
-  const nilai = benar * 20;
+  const nilai = Math.min(89, benar * 20);
   document.getElementById('nilai').textContent = nilai;
   document.getElementById('rincian').innerHTML = rincian.join(' · ');
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }

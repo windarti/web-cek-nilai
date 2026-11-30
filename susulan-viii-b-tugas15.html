@@ -189,7 +189,7 @@ document.getElementById('kirim').addEventListener('click', () => {
   const c4 = [cekAngka('g4a', 5), cekAngka('g4b', 5), cekAngka('g4c', -0.2)];
   benar += c4.filter(Boolean).length;
   kunci('k4', c4.every(Boolean), c4.every(Boolean) ? 'Benar!' : 'Jawaban yang benar: a. m\u2081 = 5. b. sejajar = 5. c. tegak lurus = \u22121/5.');
-  const nilai = Math.round(benar / 18 * 100);
+  const nilai = Math.min(89, Math.round(benar / 18 * 100));
   document.getElementById('nilai').textContent = nilai;
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';

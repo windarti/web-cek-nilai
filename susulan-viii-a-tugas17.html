@@ -94,7 +94,7 @@ document.getElementById('kirim').addEventListener('click', () => {
   const c2 = [angka(document.getElementById('s2x').value) === 2, angka(document.getElementById('s2y').value) === 5, cekHP(document.getElementById('s2hp').value, 2, 5)];
   benar += c2.filter(Boolean).length;
   kunci('k2', c2.every(Boolean), c2.every(Boolean) ? 'Benar!' : 'Jawaban yang benar: x = 2, y = 5, himpunan penyelesaian (2, 5).');
-  const nilai = Math.round(benar / 6 * 100);
+  const nilai = Math.min(89, Math.round(benar / 6 * 100));
   document.getElementById('nilai').textContent = nilai;
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';

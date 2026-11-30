@@ -225,7 +225,7 @@
       if (jawab === KUNCI_J[j]) { benar++; kunciEl.innerHTML = '<span class="benar">✔ Benar — ' + KUNCI_J[j] + '</span>'; }
       else { kunciEl.innerHTML = '<span class="salah">✘ Kurang tepat. Jawaban yang benar: ' + KUNCI_J[j] + '</span>'; }
     }
-    const nilai = Math.round(benar / total * 100);
+    const nilai = Math.min(89, Math.round(benar / total * 100));
     document.getElementById("nilai").textContent = nilai;
     document.getElementById("hasil").style.display = "block";
     document.getElementById("kirim").disabled = true;

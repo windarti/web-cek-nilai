@@ -267,7 +267,7 @@ document.getElementById('kirim').addEventListener('click', () => {
   let okP = 0; pasanganSiswa.forEach(k => { if (benarSet.has(k)) okP++; });
   benar += okP;
   kunci('kD', okP === 6 && pasanganSiswa.size === 6, (okP === 6 && pasanganSiswa.size === 6) ? 'Benar!' : 'Pasangan berurutan yang benar: (Pak Idris, Faisal), (Pak Idris, Abu), (Pak Idris, Riski), (Pak Sugandar, Sunaida), (Pak Sugandar, Firman), (Pak Qaim, Wafi) — atau dibalik sesuai pilihan himpunan A-mu.');
-  const nilai = Math.round(benar / 21 * 100);
+  const nilai = Math.min(89, Math.round(benar / 21 * 100));
   document.getElementById('nilai').textContent = nilai;
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';
