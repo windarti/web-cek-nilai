@@ -10,9 +10,10 @@
   .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
-  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
-  label.opsi { display: block; padding: 10px 12px; border: 1px solid #d7e0ec; border-radius: 10px; margin: 6px 0; cursor: pointer; }
-  label.opsi:hover { background: #f4f8ff; }
+  input[type=text] { padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  #nama { width: 100%; }
+  .isian { width: 100%; }
+  .isian-inline { width: 56px; text-align: center; padding: 6px; margin: 0 4px; }
   button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
   button:disabled { background: #9db8e8; }
   .kunci { font-size: 14px; margin-top: 8px; }
@@ -30,47 +31,32 @@
   <div class="card">
     <h1>Tugas Susulan — Kelas VII</h1>
     <p class="sub">Tugas 4: FPB dan KPK</p>
-    <p class="sub">Menggantikan: Tugas 4 (FPB dan KPK). Kerjakan di buku dulu, lalu pilih jawaban akhirmu.</p>
+    <p class="sub">Menggantikan: Tugas 4 (FPB dan KPK).</p>
     <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
   </div>
   <div class="card">
     <p><b>1.</b> FPB dari 24 dan 36 adalah …</p>
-    <label class="opsi"><input type="radio" name="q1" value="0"> A. 6</label>
-    <label class="opsi"><input type="radio" name="q1" value="1"> B. 12</label>
-    <label class="opsi"><input type="radio" name="q1" value="2"> C. 18</label>
-    <label class="opsi"><input type="radio" name="q1" value="3"> D. 72</label>
+    <input type="text" id="q1" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k1" style="display:none"></p>
   </div>
   <div class="card">
     <p><b>2.</b> KPK dari 12 dan 18 adalah …</p>
-    <label class="opsi"><input type="radio" name="q2" value="0"> A. 6</label>
-    <label class="opsi"><input type="radio" name="q2" value="1"> B. 36</label>
-    <label class="opsi"><input type="radio" name="q2" value="2"> C. 54</label>
-    <label class="opsi"><input type="radio" name="q2" value="3"> D. 216</label>
+    <input type="text" id="q2" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k2" style="display:none"></p>
   </div>
   <div class="card">
     <p><b>3.</b> FPB dari 48 dan 60 adalah …</p>
-    <label class="opsi"><input type="radio" name="q3" value="0"> A. 6</label>
-    <label class="opsi"><input type="radio" name="q3" value="1"> B. 12</label>
-    <label class="opsi"><input type="radio" name="q3" value="2"> C. 20</label>
-    <label class="opsi"><input type="radio" name="q3" value="3"> D. 24</label>
+    <input type="text" id="q3" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k3" style="display:none"></p>
   </div>
   <div class="card">
     <p><b>4.</b> KPK dari 8, 12, dan 20 adalah …</p>
-    <label class="opsi"><input type="radio" name="q4" value="0"> A. 40</label>
-    <label class="opsi"><input type="radio" name="q4" value="1"> B. 80</label>
-    <label class="opsi"><input type="radio" name="q4" value="2"> C. 120</label>
-    <label class="opsi"><input type="radio" name="q4" value="3"> D. 240</label>
+    <input type="text" id="q4" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k4" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>5.</b> Lampu A menyala setiap 6 detik dan lampu B setiap 8 detik. Kedua lampu menyala bersama setiap …</p>
-    <label class="opsi"><input type="radio" name="q5" value="0"> A. 12 detik</label>
-    <label class="opsi"><input type="radio" name="q5" value="1"> B. 14 detik</label>
-    <label class="opsi"><input type="radio" name="q5" value="2"> C. 24 detik</label>
-    <label class="opsi"><input type="radio" name="q5" value="3"> D. 48 detik</label>
+    <p><b>5.</b> Lampu A menyala setiap 6 detik dan lampu B setiap 8 detik. Kedua lampu menyala bersama setiap … detik (tuliskan angkanya saja)</p>
+    <input type="text" id="q5" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k5" style="display:none"></p>
   </div>
   <div class="card" id="hasil">
@@ -84,7 +70,7 @@
 </div>
 <iframe name="kirim" style="display:none"></iframe>
 <script>
-const KUNCI = [1, 1, 1, 2, 2];
+const KUNCI = [["12"], ["36"], ["12"], ["120"], ["24"]];
 const KELAS = "VII";
 const BAB = "Tugas 4 — FPB dan KPK";
 let keluar = 0, sudahKirim = false;
@@ -97,6 +83,7 @@ document.addEventListener('visibilitychange', () => {
     p.style.display = 'block';
   }
 });
+function norm(s) { return (s || '').toString().toLowerCase().trim().replace(/−/g, '-').replace(/\s+/g, ' '); }
 const params = new URLSearchParams(location.search);
 const namaEl = document.getElementById('nama');
 if (params.get('nama')) namaEl.value = params.get('nama');
@@ -104,23 +91,22 @@ document.getElementById('selesai').addEventListener('click', () => {
   const nama = namaEl.value.trim();
   if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
   let benar = 0, kosong = 0;
-  KUNCI.forEach((k, i) => {
-    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
-    if (!sel) kosong++;
-    else if (Number(sel.value) === k) benar++;
+  KUNCI.forEach((ks, i) => {
+    const v = norm(document.getElementById('q' + (i+1)).value);
+    if (!v) kosong++;
+    else if (ks.includes(v)) benar++;
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim?')) return;
   sudahKirim = true;
   const nilai = Math.min(90, Math.round(benar / KUNCI.length * 100));
-  const huruf = ['A', 'B', 'C', 'D'];
-  KUNCI.forEach((k, i) => {
-    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
-    const ok = sel && Number(sel.value) === k;
+  KUNCI.forEach((ks, i) => {
+    const v = norm(document.getElementById('q' + (i+1)).value);
+    const ok = ks.includes(v);
     const el = document.getElementById('k' + (i+1));
     el.style.display = 'block';
     el.style.color = ok ? '#2e7d32' : '#c62828';
-    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + huruf[k];
-    document.querySelectorAll('input[name="q' + (i+1) + '"]').forEach(r => r.disabled = true);
+    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + ks[0];
+    document.getElementById('q' + (i+1)).disabled = true;
   });
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + KUNCI.length + ' soal.';
