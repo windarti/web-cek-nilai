@@ -102,7 +102,7 @@ document.getElementById('selesai').addEventListener('click', () => {
   }));
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' jawaban yang kosong. Tetap kirim?')) return;
   sudahKirim = true;
-  const nilai = Math.min(89, Math.round(benar / total * 100));
+  const nilai = Math.min(90, Math.round(benar / total * 100));
   SOAL.forEach((s, i) => s.isian.forEach((it, j) => {
     const inp = document.getElementById('j' + i + '_' + j);
     const ok = parseFloat(normalisasi(inp.value)) === it[1];

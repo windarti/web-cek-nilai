@@ -81,7 +81,7 @@ document.getElementById('selesai').addEventListener('click', () => {
     else if (parseInt(pilih.value, 10) === s.kunci) benar++;
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap selesai?')) return;
-  const nilai = Math.min(89, benar * 10);
+  const nilai = Math.min(90, benar * 10);
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + SOAL.length + ' soal.';
   document.getElementById('hasil').style.display = 'block';

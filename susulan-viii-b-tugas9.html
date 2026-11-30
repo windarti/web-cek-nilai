@@ -296,7 +296,7 @@ document.getElementById('kirim').addEventListener('click', () => {
   const nOk = angka(document.getElementById('nX').value) === 4 && angka(document.getElementById('nY').value) === 4;
   benar += (angka(document.getElementById('nX').value) === 4 ? 1 : 0) + (angka(document.getElementById('nY').value) === 4 ? 1 : 0);
   rincian.push('<span class="' + (nOk ? 'benar' : 'salah') + '">Koordinat N: ' + (nOk ? 'benar' : 'harusnya (4, 4)') + '</span>');
-  const nilai = Math.min(89, Math.round(benar / 17 * 100));
+  const nilai = Math.min(90, Math.round(benar / 17 * 100));
   document.getElementById('nilai').textContent = nilai;
   document.getElementById('rincian').innerHTML = rincian.join(' · ');
   if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
