@@ -10,9 +10,10 @@
   .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
-  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
-  label.opsi { display: block; padding: 10px 12px; border: 1px solid #d7e0ec; border-radius: 10px; margin: 6px 0; cursor: pointer; }
-  label.opsi:hover { background: #f4f8ff; }
+  input[type=text] { padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  #nama { width: 100%; }
+  .isian { width: 100%; }
+  .isian-inline { width: 56px; text-align: center; padding: 6px; margin: 0 4px; }
   button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
   button:disabled { background: #9db8e8; }
   .kunci { font-size: 14px; margin-top: 8px; }
@@ -30,48 +31,133 @@
   <div class="card">
     <h1>Tugas Susulan — Kelas VII</h1>
     <p class="sub">Tugas 5: HJ, HB, Untung, Rugi</p>
-    <p class="sub">Menggantikan: Tugas 5 (HJ, HB, Untung, Rugi). Kerjakan di buku dulu, lalu pilih jawaban akhirmu.</p>
+    <p class="sub">Menggantikan: Tugas 5 (HJ, HB, Untung, Rugi).</p>
     <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
   </div>
   <div class="card">
-    <p><b>1.</b> Seorang pedagang membeli sebuah tas Rp50.000,00 dan menjualnya Rp60.000,00. Keuntungan pedagang adalah …</p>
-    <label class="opsi"><input type="radio" name="q1" value="0"> A. Rp5.000,00</label>
-    <label class="opsi"><input type="radio" name="q1" value="1"> B. Rp10.000,00</label>
-    <label class="opsi"><input type="radio" name="q1" value="2"> C. Rp15.000,00</label>
-    <label class="opsi"><input type="radio" name="q1" value="3"> D. Rp20.000,00</label>
+    <p><b>1.</b> Rani membeli sebuah buku seharga Rp20.000 dan menjualnya kembali seharga Rp25.000. Harga beli buku tersebut adalah … (tuliskan angkanya saja)</p>
+    <input type="text" id="q1" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k1" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>2.</b> Harga beli sebuah barang Rp200.000,00. Jika ingin untung 20%, harga jualnya adalah …</p>
-    <label class="opsi"><input type="radio" name="q2" value="0"> A. Rp220.000,00</label>
-    <label class="opsi"><input type="radio" name="q2" value="1"> B. Rp240.000,00</label>
-    <label class="opsi"><input type="radio" name="q2" value="2"> C. Rp250.000,00</label>
-    <label class="opsi"><input type="radio" name="q2" value="3"> D. Rp260.000,00</label>
+    <p><b>2.</b> Rani membeli sebuah buku seharga Rp20.000 dan menjualnya kembali seharga Rp25.000. Harga jual buku tersebut adalah …</p>
+    <input type="text" id="q2" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k2" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>3.</b> Sebuah sepeda dibeli Rp150.000,00 lalu dijual Rp135.000,00. Persentase kerugiannya adalah …</p>
-    <label class="opsi"><input type="radio" name="q3" value="0"> A. 5%</label>
-    <label class="opsi"><input type="radio" name="q3" value="1"> B. 10%</label>
-    <label class="opsi"><input type="radio" name="q3" value="2"> C. 15%</label>
-    <label class="opsi"><input type="radio" name="q3" value="3"> D. 20%</label>
+    <p><b>3.</b> Rani membeli sebuah buku seharga Rp20.000 dan menjualnya kembali seharga Rp25.000. Besarnya keuntungan Rani adalah …</p>
+    <input type="text" id="q3" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k3" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>4.</b> Modal usaha Rp300.000,00. Jika ingin untung 15%, harga jualnya adalah …</p>
-    <label class="opsi"><input type="radio" name="q4" value="0"> A. Rp315.000,00</label>
-    <label class="opsi"><input type="radio" name="q4" value="1"> B. Rp330.000,00</label>
-    <label class="opsi"><input type="radio" name="q4" value="2"> C. Rp345.000,00</label>
-    <label class="opsi"><input type="radio" name="q4" value="3"> D. Rp360.000,00</label>
+    <p><b>4.</b> Ayah membeli sebuah kipas angin seharga Rp300.000. Setelah beberapa bulan, kipas tersebut dijual seharga Rp250.000. Berapa besar kerugian yang dialami Ayah?</p>
+    <input type="text" id="q4" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k4" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>5.</b> Sebuah barang dijual Rp160.000,00 dengan kerugian 20%. Harga belinya adalah …</p>
-    <label class="opsi"><input type="radio" name="q5" value="0"> A. Rp180.000,00</label>
-    <label class="opsi"><input type="radio" name="q5" value="1"> B. Rp192.000,00</label>
-    <label class="opsi"><input type="radio" name="q5" value="2"> C. Rp200.000,00</label>
-    <label class="opsi"><input type="radio" name="q5" value="3"> D. Rp210.000,00</label>
+    <p><b>5.</b> Seorang pedagang membeli sebuah mainan seharga Rp50.000 dan menjualnya seharga Rp60.000. Hitunglah persentase keuntungan yang diperoleh pedagang tersebut! (tuliskan angkanya saja)</p>
+    <input type="text" id="q5" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k5" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>6.</b> Budi membeli sebuah tas seharga Rp150.000. Tas tersebut dijual kembali seharga Rp120.000. Hitunglah persentase kerugian Budi!</p>
+    <input type="text" id="q6" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k6" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>7.</b> Seorang pedagang membeli 10 buah botol minuman dengan harga Rp5.000 per botol. Semua botol tersebut dijual dengan harga Rp8.000 per botol. Total harga beli adalah …</p>
+    <input type="text" id="q7" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k7" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>8.</b> Seorang pedagang membeli 10 buah botol minuman dengan harga Rp5.000 per botol. Semua botol tersebut dijual dengan harga Rp8.000 per botol. Total harga jual adalah …</p>
+    <input type="text" id="q8" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k8" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>9.</b> Seorang pedagang membeli 10 buah botol minuman dengan harga Rp5.000 per botol. Semua botol tersebut dijual dengan harga Rp8.000 per botol. Besarnya keuntungan adalah …</p>
+    <input type="text" id="q9" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k9" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>10.</b> Seorang pedagang membeli 10 buah botol minuman dengan harga Rp5.000 per botol. Semua botol tersebut dijual dengan harga Rp8.000 per botol. Persentase keuntungan adalah …</p>
+    <input type="text" id="q10" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k10" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>11.</b> Ibu membeli sebuah blender seharga Rp400.000. Karena membutuhkan uang, blender tersebut dijual dengan harga Rp320.000. Besarnya kerugian adalah …</p>
+    <input type="text" id="q11" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k11" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>12.</b> Ibu membeli sebuah blender seharga Rp400.000. Karena membutuhkan uang, blender tersebut dijual dengan harga Rp320.000. Persentase kerugian berdasarkan harga beli adalah …</p>
+    <input type="text" id="q12" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k12" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>13.</b> Pak Andi membeli sebuah sepeda seharga Rp1.000.000. Ia ingin mendapatkan keuntungan sebesar 10% dari harga beli. Berapa harga jual sepeda tersebut agar Pak Andi memperoleh keuntungan yang diinginkan?</p>
+    <input type="text" id="q13" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k13" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>14.</b> Siti membeli 10 bungkus keripik untuk dijual kembali di sekolah. Harga setiap bungkus adalah Rp5.000. Siti menjual setiap bungkus dengan harga Rp8.000. Pada hari itu semua keripik habis terjual. Modal yang dikeluarkan Siti adalah …</p>
+    <input type="text" id="q14" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k14" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>15.</b> Siti membeli 10 bungkus keripik untuk dijual kembali di sekolah. Harga setiap bungkus adalah Rp5.000. Siti menjual setiap bungkus dengan harga Rp8.000. Pada hari itu semua keripik habis terjual. Uang yang diperoleh Siti dari hasil penjualan adalah …</p>
+    <input type="text" id="q15" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k15" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>16.</b> Siti membeli 10 bungkus keripik untuk dijual kembali di sekolah. Harga setiap bungkus adalah Rp5.000. Siti menjual setiap bungkus dengan harga Rp8.000. Pada hari itu semua keripik habis terjual. Keuntungan Siti adalah …</p>
+    <input type="text" id="q16" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k16" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>17.</b> Siti membeli 10 bungkus keripik untuk dijual kembali di sekolah. Harga setiap bungkus adalah Rp5.000. Siti menjual setiap bungkus dengan harga Rp8.000. Pada hari itu semua keripik habis terjual. Persentase keuntungan Siti adalah …</p>
+    <input type="text" id="q17" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k17" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>18.</b> Raka membeli sebuah sepatu olahraga seharga Rp300.000. Setelah beberapa kali dipakai, ia merasa sepatu tersebut tidak sesuai dan menjualnya kepada temannya dengan harga Rp240.000. Apakah Raka mengalami untung atau rugi? (tuliskan: untung atau rugi)</p>
+    <input type="text" id="q18" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k18" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>19.</b> Raka membeli sebuah sepatu olahraga seharga Rp300.000. Setelah beberapa kali dipakai, ia merasa sepatu tersebut tidak sesuai dan menjualnya kepada temannya dengan harga Rp240.000. Hitunglah besar kerugiannya!</p>
+    <input type="text" id="q19" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k19" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>20.</b> Raka membeli sebuah sepatu olahraga seharga Rp300.000. Setelah beberapa kali dipakai, ia merasa sepatu tersebut tidak sesuai dan menjualnya kepada temannya dengan harga Rp240.000. Hitunglah persentase kerugiannya!</p>
+    <input type="text" id="q20" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k20" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>21.</b> Ibu membuat kue untuk dijual di acara sekolah. Untuk membeli bahan-bahan, Ibu mengeluarkan uang sebesar Rp200.000. Setelah semua kue terjual, uang yang diperoleh Ibu adalah Rp250.000. Harga beli/modal Ibu adalah …</p>
+    <input type="text" id="q21" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k21" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>22.</b> Ibu membuat kue untuk dijual di acara sekolah. Untuk membeli bahan-bahan, Ibu mengeluarkan uang sebesar Rp200.000. Setelah semua kue terjual, uang yang diperoleh Ibu adalah Rp250.000. Harga jual yang diperoleh adalah …</p>
+    <input type="text" id="q22" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k22" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>23.</b> Ibu membuat kue untuk dijual di acara sekolah. Untuk membeli bahan-bahan, Ibu mengeluarkan uang sebesar Rp200.000. Setelah semua kue terjual, uang yang diperoleh Ibu adalah Rp250.000. Besarnya keuntungan adalah …</p>
+    <input type="text" id="q23" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k23" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>24.</b> Ibu membuat kue untuk dijual di acara sekolah. Untuk membeli bahan-bahan, Ibu mengeluarkan uang sebesar Rp200.000. Setelah semua kue terjual, uang yang diperoleh Ibu adalah Rp250.000. Persentase keuntungan adalah …</p>
+    <input type="text" id="q24" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k24" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>25.</b> Seorang pedagang membeli sebuah pensil seharga Rp2.000 dan menjualnya seharga Rp3.000. Besarnya keuntungan adalah …</p>
+    <input type="text" id="q25" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k25" style="display:none"></p>
   </div>
   <div class="card" id="hasil">
     <p class="sub">Nilaimu</p>
@@ -84,7 +170,7 @@
 </div>
 <iframe name="kirim" style="display:none"></iframe>
 <script>
-const KUNCI = [1, 1, 1, 2, 2];
+const KUNCI = [["20000", "20.000", "rp20000", "rp20.000"], ["25000", "25.000", "rp25000", "rp25.000"], ["5000", "5.000", "rp5000", "rp5.000"], ["50000", "50.000", "rp50000", "rp50.000"], ["20", "20%", "20 persen"], ["20", "20%", "20 persen"], ["50000", "50.000", "rp50000", "rp50.000"], ["80000", "80.000", "rp80000", "rp80.000"], ["30000", "30.000", "rp30000", "rp30.000"], ["60", "60%", "60 persen"], ["80000", "80.000", "rp80000", "rp80.000"], ["20", "20%", "20 persen"], ["1100000", "1.100.000", "rp1100000", "rp1.100.000"], ["50000", "50.000", "rp50000", "rp50.000"], ["80000", "80.000", "rp80000", "rp80.000"], ["30000", "30.000", "rp30000", "rp30.000"], ["60", "60%", "60 persen"], ["rugi"], ["60000", "60.000", "rp60000", "rp60.000"], ["20", "20%", "20 persen"], ["200000", "200.000", "rp200000", "rp200.000"], ["250000", "250.000", "rp250000", "rp250.000"], ["50000", "50.000", "rp50000", "rp50.000"], ["25", "25%", "25 persen"], ["1000", "1.000", "rp1000", "rp1.000"]];
 const KELAS = "VII";
 const BAB = "Tugas 5 — HJ, HB, Untung, Rugi";
 let keluar = 0, sudahKirim = false;
@@ -97,6 +183,7 @@ document.addEventListener('visibilitychange', () => {
     p.style.display = 'block';
   }
 });
+function norm(s) { return (s || '').toString().toLowerCase().trim().replace(/−/g, '-').replace(/\s+/g, ' '); }
 const params = new URLSearchParams(location.search);
 const namaEl = document.getElementById('nama');
 if (params.get('nama')) namaEl.value = params.get('nama');
@@ -104,23 +191,22 @@ document.getElementById('selesai').addEventListener('click', () => {
   const nama = namaEl.value.trim();
   if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
   let benar = 0, kosong = 0;
-  KUNCI.forEach((k, i) => {
-    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
-    if (!sel) kosong++;
-    else if (Number(sel.value) === k) benar++;
+  KUNCI.forEach((ks, i) => {
+    const v = norm(document.getElementById('q' + (i+1)).value);
+    if (!v) kosong++;
+    else if (ks.includes(v)) benar++;
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim?')) return;
   sudahKirim = true;
   const nilai = Math.min(90, Math.round(benar / KUNCI.length * 100));
-  const huruf = ['A', 'B', 'C', 'D'];
-  KUNCI.forEach((k, i) => {
-    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
-    const ok = sel && Number(sel.value) === k;
+  KUNCI.forEach((ks, i) => {
+    const v = norm(document.getElementById('q' + (i+1)).value);
+    const ok = ks.includes(v);
     const el = document.getElementById('k' + (i+1));
     el.style.display = 'block';
     el.style.color = ok ? '#2e7d32' : '#c62828';
-    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + huruf[k];
-    document.querySelectorAll('input[name="q' + (i+1) + '"]').forEach(r => r.disabled = true);
+    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + ks[0];
+    document.getElementById('q' + (i+1)).disabled = true;
   });
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + KUNCI.length + ' soal.';
