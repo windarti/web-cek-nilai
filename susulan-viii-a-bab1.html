@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan — Kelas VIII-A — Bab 1: Pola Bilangan</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f4f7fb; color: #1c2733; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(31,59,99,.10); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 2px; color: #1f3b63; }
+  .sub { font-size: 15px; color: #41546b; margin: 0 0 6px; }
+  .note { font-size: 13px; color: #5b6b7d; margin: 0; }
+  label.nama { display: block; font-size: 13px; color: #41546b; margin: 10px 0 4px; }
+  input[type=text] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #c9d4e2; border-radius: 8px; }
+  .q { margin: 0 0 16px; }
+  .q p { font-size: 16px; margin: 0 0 8px; line-height: 1.45; }
+  .q .num { font-weight: 700; color: #1f3b63; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border: 1px solid #dbe4f0; border-radius: 10px; margin: 0 0 7px; cursor: pointer; font-size: 15px; line-height: 1.4; }
+  .opt input { margin-top: 3px; flex: none; }
+  .opt:has(input:checked) { border-color: #1f3b63; background: #eef3fa; }
+  button { width: 100%; padding: 14px; font-size: 17px; font-weight: 700; color: #fff; background: #1f3b63; border: 0; border-radius: 12px; cursor: pointer; }
+  button:disabled { background: #93a5bb; }
+  #hasil { display: none; text-align: center; }
+  #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Tugas Susulan — Kelas VIII-A</h1>
+    <p class="sub">Bab 1: Pola Bilangan</p>
+    <p class="note">Menggantikan: Tugas Bab 1 (Pola Bilangan) yang masih kosong</p>
+    <label class="nama" for="nama">Nama kamu</label>
+    <input type="text" id="nama" autocomplete="name" placeholder="Tulis nama lengkapmu">
+  </div>
+  <div class="card"><p class="sub" style="margin:0 0 8px">Perhatikan pola segitiga hitam dan segitiga putih berikut untuk soal nomor 1–4.</p><div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px"><svg width="96" height="99" viewBox="0 0 96 99" role="img" aria-label="Gambar 1"><polygon points="48.0,8.0 28.0,42.6 68.0,42.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="28.0,42.6 8.0,77.3 48.0,77.3" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,42.6 48.0,77.3 88.0,77.3" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="28.0,42.6 68.0,42.6 48.0,77.3" fill="#444" stroke="#1c2733" stroke-width="1.4"/><text x="48.0" y="95" text-anchor="middle" font-size="12" fill="#41546b">Gambar 1</text></svg><svg width="136" height="134" viewBox="0 0 136 134" role="img" aria-label="Gambar 2"><polygon points="68.0,8.0 48.0,42.6 88.0,42.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="48.0,42.6 28.0,77.3 68.0,77.3" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="88.0,42.6 68.0,77.3 108.0,77.3" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="28.0,77.3 8.0,111.9 48.0,111.9" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,77.3 48.0,111.9 88.0,111.9" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="108.0,77.3 88.0,111.9 128.0,111.9" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="48.0,42.6 88.0,42.6 68.0,77.3" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="28.0,77.3 68.0,77.3 48.0,111.9" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,77.3 108.0,77.3 88.0,111.9" fill="#444" stroke="#1c2733" stroke-width="1.4"/><text x="68.0" y="130" text-anchor="middle" font-size="12" fill="#41546b">Gambar 2</text></svg><svg width="176" height="169" viewBox="0 0 176 169" role="img" aria-label="Gambar 3"><polygon points="88.0,8.0 68.0,42.6 108.0,42.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,42.6 48.0,77.3 88.0,77.3" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="108.0,42.6 88.0,77.3 128.0,77.3" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="48.0,77.3 28.0,111.9 68.0,111.9" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="88.0,77.3 68.0,111.9 108.0,111.9" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="128.0,77.3 108.0,111.9 148.0,111.9" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="28.0,111.9 8.0,146.6 48.0,146.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,111.9 48.0,146.6 88.0,146.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="108.0,111.9 88.0,146.6 128.0,146.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="148.0,111.9 128.0,146.6 168.0,146.6" fill="#fff" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,42.6 108.0,42.6 88.0,77.3" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="48.0,77.3 88.0,77.3 68.0,111.9" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="88.0,77.3 128.0,77.3 108.0,111.9" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="28.0,111.9 68.0,111.9 48.0,146.6" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="68.0,111.9 108.0,111.9 88.0,146.6" fill="#444" stroke="#1c2733" stroke-width="1.4"/><polygon points="108.0,111.9 148.0,111.9 128.0,146.6" fill="#444" stroke="#1c2733" stroke-width="1.4"/><text x="88.0" y="165" text-anchor="middle" font-size="12" fill="#41546b">Gambar 3</text></svg></div></div>
+  <div class="card" id="soalbox"></div>
+  <div class="card" id="hasil">
+    <p class="sub">Nilaimu</p>
+    <div id="skor">0</div>
+    <p id="benar" class="kecil"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <button id="selesai">Selesai — Lihat Nilai</button>
+</div>
+<iframe name="kirim" style="display:none"></iframe>
+<script>
+const SOAL = [{"tanya": "Banyak segitiga hitam pada gambar ke-5 adalah …", "opsi": ["10", "15", "21", "25"], "kunci": 1}, {"tanya": "Banyak segitiga putih pada gambar ke-5 adalah …", "opsi": ["15", "20", "25", "21"], "kunci": 3}, {"tanya": "Banyak segitiga hitam pada gambar ke-4 adalah …", "opsi": ["10", "6", "15", "16"], "kunci": 0}, {"tanya": "Banyak seluruh segitiga (hitam dan putih) pada gambar ke-3 adalah …", "opsi": ["9", "10", "16", "15"], "kunci": 2}, {"tanya": "Perhatikan pola: 85, 78, …, 64, …, 50, 43. Bilangan yang tepat untuk titik-titik pertama adalah …", "opsi": ["70", "71", "72", "69"], "kunci": 1}, {"tanya": "Pada pola 85, 78, …, 64, …, 50, 43, bilangan yang tepat untuk titik-titik kedua adalah …", "opsi": ["57", "56", "58", "55"], "kunci": 0}, {"tanya": "Perhatikan pola: 2, 5, 7, 12, 19, …, 50, …. Bilangan setelah 19 adalah …", "opsi": ["26", "30", "31", "38"], "kunci": 2}, {"tanya": "Pada pola 2, 5, 7, 12, 19, …, 50, …, bilangan setelah 50 adalah …", "opsi": ["69", "75", "100", "81"], "kunci": 3}, {"tanya": "Perhatikan pola: 2, 7, 3, 4, 9, 5, 6, 11, 7, 8, 13, 9, …. Bilangan berikutnya adalah …", "opsi": ["10", "14", "11", "15"], "kunci": 0}, {"tanya": "23, P, 31, Q, 41, … adalah daftar bilangan prima dalam urutan naik. Nilai Q − P adalah …", "opsi": ["6", "8", "10", "12"], "kunci": 1}];
+const KELAS = "VIII-A";
+const BAB = "Bab 1 — Pola Bilangan";
+const FORM = {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", "entry_nama": "entry.946061816", "entry_kelas": "", "entry_bab": "", "entry_nilai": "entry.219594803"};
+const params = new URLSearchParams(location.search);
+const namaEl = document.getElementById('nama');
+if (params.get('nama')) namaEl.value = params.get('nama');
+const box = document.getElementById('soalbox');
+const huruf = ['A','B','C','D'];
+SOAL.forEach((s, i) => {
+  const d = document.createElement('div');
+  d.className = 'q';
+  let h = '<p><span class="num">' + (i+1) + '.</span> ' + s.tanya + '</p>';
+  s.opsi.forEach((o, j) => {
+    h += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"><span><b>' + huruf[j] + '.</b> ' + o + '</span></label>';
+  });
+  d.innerHTML = h;
+  box.appendChild(d);
+});
+document.getElementById('selesai').addEventListener('click', () => {
+  const nama = namaEl.value.trim();
+  if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
+  let benar = 0, kosong = 0;
+  SOAL.forEach((s, i) => {
+    const pilih = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!pilih) kosong++;
+    else if (parseInt(pilih.value, 10) === s.kunci) benar++;
+  });
+  if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap selesai?')) return;
+  const nilai = benar * 10;
+  document.getElementById('skor').textContent = nilai;
+  document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + SOAL.length + ' soal.';
+  document.getElementById('hasil').style.display = 'block';
+  document.getElementById('selesai').disabled = true;
+  document.getElementById('selesai').textContent = 'Sudah terkirim';
+  if (FORM.form_url) {
+    const f = document.createElement('form');
+    f.method = 'POST'; f.action = FORM.form_url; f.target = 'kirim';
+    const isian = {};
+    isian[FORM.entry_nama] = 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama;
+    isian[FORM.entry_kelas] = KELAS;
+    isian[FORM.entry_bab] = BAB;
+    isian[FORM.entry_nilai] = nilai;
+    Object.entries(isian).forEach(([k, v]) => {
+      if (!k) return;
+      const inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = v;
+      f.appendChild(inp);
+    });
+    document.body.appendChild(f);
+    f.submit();
+  }
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

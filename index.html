@@ -542,9 +542,19 @@
         "Tugas 7": "susulan-vii-bab2.html",
         "Tugas 9": "susulan-vii-bab3.html"
       };
+      var PETA_SUSULAN_VIII_A = {
+        "Tugas 3": "susulan-viii-a-tugas3-esai.html",
+        "Tugas 5": "susulan-viii-a-bab1.html"
+      };
+      var PETA_SUSULAN_PER_KELAS = {
+        "VII": PETA_SUSULAN_VII,
+        "VIII-A": PETA_SUSULAN_VIII_A
+      };
       function tautanSusulan(namaKelas, jenis, namaSiswa) {
-        if (namaKelas !== "VII" || !namaSiswa) return null;
-        var berkas = PETA_SUSULAN_VII[jenis];
+        if (!namaSiswa) return null;
+        var peta = PETA_SUSULAN_PER_KELAS[namaKelas];
+        if (!peta) return null;
+        var berkas = peta[jenis];
         if (!berkas) return null;
         return berkas + "?nama=" + encodeURIComponent(namaSiswa);
       }
