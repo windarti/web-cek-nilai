@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan — Kelas VIII-A — Tugas 7: Koordinat Kartesius (Uji Kompetensi 2)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f4f7fb; color: #1c2733; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(31,59,99,.10); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 2px; color: #1f3b63; }
+  .sub { font-size: 15px; color: #41546b; margin: 0 0 6px; }
+  .note { font-size: 13px; color: #5b6b7d; margin: 0; }
+  label.nama { display: block; font-size: 13px; color: #41546b; margin: 10px 0 4px; }
+  input[type=text] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #c9d4e2; border-radius: 8px; }
+  .q { margin: 0 0 16px; }
+  .q p { font-size: 16px; margin: 0 0 8px; line-height: 1.45; }
+  .q .num { font-weight: 700; color: #1f3b63; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border: 1px solid #dbe4f0; border-radius: 10px; margin: 0 0 7px; cursor: pointer; font-size: 15px; line-height: 1.4; }
+  .opt input { margin-top: 3px; flex: none; }
+  .opt:has(input:checked) { border-color: #1f3b63; background: #eef3fa; }
+  button { width: 100%; padding: 14px; font-size: 17px; font-weight: 700; color: #fff; background: #1f3b63; border: 0; border-radius: 12px; cursor: pointer; }
+  button:disabled { background: #93a5bb; }
+  #hasil { display: none; text-align: center; }
+  #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Kelas VIII-A</h1>
+    <p class="sub">Tugas 7: Koordinat Kartesius (Uji Kompetensi 2)</p>
+    <p class="note">Menggantikan: Tugas 7 (Koordinat Kartesius)</p>
+    <label class="nama" for="nama">Nama kamu</label>
+    <input type="text" id="nama" autocomplete="name" placeholder="Tulis nama lengkapmu">
+  </div>
+  <div class="card" id="soalbox"></div>
+  <div class="card" id="diagramKartesius"><p class="sub" style="margin:0 0 8px">Untuk pertanyaan nomor 3–10 perhatikan koordinat kartesius berikut ini.</p><svg viewBox="0 0 452 452" style="width:100%;height:auto;display:block" role="img" aria-label="Bidang koordinat Kartesius dengan titik A sampai H"><line x1="26" y1="426" x2="26" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="426" x2="426" y2="426" stroke="#e3e9f2" stroke-width="1"/><text x="26" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-10</text><text x="221" y="429" font-size="9" fill="#5b6b7d" text-anchor="end">-10</text><line x1="46" y1="426" x2="46" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="406" x2="426" y2="406" stroke="#e3e9f2" stroke-width="1"/><text x="46" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-9</text><text x="221" y="409" font-size="9" fill="#5b6b7d" text-anchor="end">-9</text><line x1="66" y1="426" x2="66" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="386" x2="426" y2="386" stroke="#e3e9f2" stroke-width="1"/><text x="66" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-8</text><text x="221" y="389" font-size="9" fill="#5b6b7d" text-anchor="end">-8</text><line x1="86" y1="426" x2="86" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="366" x2="426" y2="366" stroke="#e3e9f2" stroke-width="1"/><text x="86" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-7</text><text x="221" y="369" font-size="9" fill="#5b6b7d" text-anchor="end">-7</text><line x1="106" y1="426" x2="106" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="346" x2="426" y2="346" stroke="#e3e9f2" stroke-width="1"/><text x="106" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-6</text><text x="221" y="349" font-size="9" fill="#5b6b7d" text-anchor="end">-6</text><line x1="126" y1="426" x2="126" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="326" x2="426" y2="326" stroke="#e3e9f2" stroke-width="1"/><text x="126" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-5</text><text x="221" y="329" font-size="9" fill="#5b6b7d" text-anchor="end">-5</text><line x1="146" y1="426" x2="146" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="306" x2="426" y2="306" stroke="#e3e9f2" stroke-width="1"/><text x="146" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-4</text><text x="221" y="309" font-size="9" fill="#5b6b7d" text-anchor="end">-4</text><line x1="166" y1="426" x2="166" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="286" x2="426" y2="286" stroke="#e3e9f2" stroke-width="1"/><text x="166" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-3</text><text x="221" y="289" font-size="9" fill="#5b6b7d" text-anchor="end">-3</text><line x1="186" y1="426" x2="186" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="266" x2="426" y2="266" stroke="#e3e9f2" stroke-width="1"/><text x="186" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-2</text><text x="221" y="269" font-size="9" fill="#5b6b7d" text-anchor="end">-2</text><line x1="206" y1="426" x2="206" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="246" x2="426" y2="246" stroke="#e3e9f2" stroke-width="1"/><text x="206" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">-1</text><text x="221" y="249" font-size="9" fill="#5b6b7d" text-anchor="end">-1</text><line x1="226" y1="426" x2="226" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="226" x2="426" y2="226" stroke="#e3e9f2" stroke-width="1"/><line x1="246" y1="426" x2="246" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="206" x2="426" y2="206" stroke="#e3e9f2" stroke-width="1"/><text x="246" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">1</text><text x="221" y="209" font-size="9" fill="#5b6b7d" text-anchor="end">1</text><line x1="266" y1="426" x2="266" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="186" x2="426" y2="186" stroke="#e3e9f2" stroke-width="1"/><text x="266" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">2</text><text x="221" y="189" font-size="9" fill="#5b6b7d" text-anchor="end">2</text><line x1="286" y1="426" x2="286" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="166" x2="426" y2="166" stroke="#e3e9f2" stroke-width="1"/><text x="286" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">3</text><text x="221" y="169" font-size="9" fill="#5b6b7d" text-anchor="end">3</text><line x1="306" y1="426" x2="306" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="146" x2="426" y2="146" stroke="#e3e9f2" stroke-width="1"/><text x="306" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">4</text><text x="221" y="149" font-size="9" fill="#5b6b7d" text-anchor="end">4</text><line x1="326" y1="426" x2="326" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="126" x2="426" y2="126" stroke="#e3e9f2" stroke-width="1"/><text x="326" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">5</text><text x="221" y="129" font-size="9" fill="#5b6b7d" text-anchor="end">5</text><line x1="346" y1="426" x2="346" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="106" x2="426" y2="106" stroke="#e3e9f2" stroke-width="1"/><text x="346" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">6</text><text x="221" y="109" font-size="9" fill="#5b6b7d" text-anchor="end">6</text><line x1="366" y1="426" x2="366" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="86" x2="426" y2="86" stroke="#e3e9f2" stroke-width="1"/><text x="366" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">7</text><text x="221" y="89" font-size="9" fill="#5b6b7d" text-anchor="end">7</text><line x1="386" y1="426" x2="386" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="66" x2="426" y2="66" stroke="#e3e9f2" stroke-width="1"/><text x="386" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">8</text><text x="221" y="69" font-size="9" fill="#5b6b7d" text-anchor="end">8</text><line x1="406" y1="426" x2="406" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="46" x2="426" y2="46" stroke="#e3e9f2" stroke-width="1"/><text x="406" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">9</text><text x="221" y="49" font-size="9" fill="#5b6b7d" text-anchor="end">9</text><line x1="426" y1="426" x2="426" y2="26" stroke="#e3e9f2" stroke-width="1"/><line x1="26" y1="26" x2="426" y2="26" stroke="#e3e9f2" stroke-width="1"/><text x="426" y="240" font-size="9" fill="#5b6b7d" text-anchor="middle">10</text><text x="221" y="29" font-size="9" fill="#5b6b7d" text-anchor="end">10</text><line x1="26" y1="226" x2="426" y2="226" stroke="#33475c" stroke-width="1.6"/><line x1="226" y1="426" x2="226" y2="26" stroke="#33475c" stroke-width="1.6"/><text x="418" y="220" font-size="12" fill="#33475c" font-style="italic">X</text><text x="232" y="38" font-size="12" fill="#33475c" font-style="italic">Y</text><text x="221" y="240" font-size="9" fill="#5b6b7d" text-anchor="end">0</text><circle cx="366" cy="126" r="4" fill="#1c2733"/><text x="373" y="121" font-size="13" font-weight="600" fill="#1c2733">A</text><circle cx="306" cy="166" r="4" fill="#1c2733"/><text x="313" y="161" font-size="13" font-weight="600" fill="#1c2733">B</text><circle cx="146" cy="146" r="4" fill="#1c2733"/><text x="153" y="141" font-size="13" font-weight="600" fill="#1c2733">C</text><circle cx="86" cy="106" r="4" fill="#1c2733"/><text x="93" y="101" font-size="13" font-weight="600" fill="#1c2733">D</text><circle cx="166" cy="286" r="4" fill="#1c2733"/><text x="173" y="281" font-size="13" font-weight="600" fill="#1c2733">E</text><circle cx="66" cy="346" r="4" fill="#1c2733"/><text x="73" y="341" font-size="13" font-weight="600" fill="#1c2733">F</text><circle cx="286" cy="386" r="4" fill="#1c2733"/><text x="293" y="381" font-size="13" font-weight="600" fill="#1c2733">G</text><circle cx="346" cy="326" r="4" fill="#1c2733"/><text x="353" y="321" font-size="13" font-weight="600" fill="#1c2733">H</text></svg></div>
+  <div class="card" id="hasil">
+    <p class="sub">Nilaimu</p>
+    <div id="skor">0</div>
+    <p id="benar" class="kecil"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <button id="selesai">Selesai — Lihat Nilai</button>
+</div>
+<iframe name="kirim" style="display:none"></iframe>
+<script>
+const SOAL = [{"tanya": "Diketahui titik A(3, 1), B(3, 5), C(−2, 5). Jika ketiga titik tersebut dihubungkan akan membentuk …", "opsi": ["segitiga sama sisi", "segitiga sama kaki", "segitiga siku-siku", "segitiga sembarang"], "kunci": 2}, {"tanya": "Diketahui dalam koordinat Kartesius terdapat titik P, Q, dan R. Titik P(4, 6) dan titik Q(7, 1). Jika titik P, Q, dan R dihubungkan akan membentuk segitiga siku-siku, maka koordinat titik R adalah …", "opsi": ["(6, 5)", "(4, 5)", "(6, 1)", "(4, 1)"], "kunci": 3}, {"tanya": "Koordinat titik A adalah …", "opsi": ["(5, 7)", "(−5, 7)", "(7, 5)", "(7, −5)"], "kunci": 2}, {"tanya": "Koordinat titik C adalah …", "opsi": ["(4, 4)", "(−4, 4)", "(4, −4)", "(−4, −4)"], "kunci": 1}, {"tanya": "Koordinat titik F adalah …", "opsi": ["(8, 6)", "(8, −6)", "(6, −8)", "(−8, −6)"], "kunci": 3}, {"tanya": "Koordinat titik H adalah …", "opsi": ["(6, 5)", "(−6, 5)", "(6, −5)", "(−6, −5)"], "kunci": 2}, {"tanya": "Titik-titik yang berjarak 3 satuan terhadap sumbu-X adalah …", "opsi": ["Titik B dan C", "Titik E dan G", "Titik B dan E", "Titik E dan G"], "kunci": 2}, {"tanya": "Titik-titik yang berjarak 4 satuan terhadap sumbu-Y adalah …", "opsi": ["Titik B dan C", "Titik E dan G", "Titik B dan E", "Titik E dan G"], "kunci": 0}, {"tanya": "Titik-titik yang ada di kuadran II adalah …", "opsi": ["Titik A dan B", "Titik C dan D", "Titik E dan F", "Titik G dan H"], "kunci": 1}, {"tanya": "Titik-titik yang ada di kuadran IV adalah …", "opsi": ["Titik A dan B", "Titik C dan D", "Titik E dan F", "Titik G dan H"], "kunci": 3}];
+const KELAS = "VIII-A";
+const BAB = "Tugas 7 — Koordinat Kartesius";
+const FORM = {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", "entry_nama": "entry.946061816", "entry_kelas": "", "entry_bab": "", "entry_nilai": "entry.219594803"};
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '\u26a0\ufe0f Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaEl = document.getElementById('nama');
+if (params.get('nama')) namaEl.value = params.get('nama');
+const box = document.getElementById('soalbox');
+const huruf = ['A','B','C','D'];
+SOAL.forEach((s, i) => {
+  const d = document.createElement('div');
+  d.className = 'q';
+  let h = '<p><span class="num">' + (i+1) + '.</span> ' + s.tanya + '</p>';
+  s.opsi.forEach((o, j) => {
+    h += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"><span><b>' + huruf[j] + '.</b> ' + o + '</span></label>';
+  });
+  d.innerHTML = h;
+  box.appendChild(d);
+});
+box.insertBefore(document.getElementById('diagramKartesius'), box.children[2]);
+document.getElementById('selesai').addEventListener('click', () => {
+  const nama = namaEl.value.trim();
+  if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
+  let benar = 0, kosong = 0;
+  SOAL.forEach((s, i) => {
+    const pilih = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!pilih) kosong++;
+    else if (parseInt(pilih.value, 10) === s.kunci) benar++;
+  });
+  if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap selesai?')) return;
+  sudahKirim = true;
+  const nilai = benar * 10;
+  document.getElementById('skor').textContent = nilai;
+  document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + SOAL.length + ' soal.';
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  document.getElementById('selesai').disabled = true;
+  document.getElementById('selesai').textContent = 'Sudah terkirim';
+  if (FORM.form_url) {
+    const f = document.createElement('form');
+    f.method = 'POST'; f.action = FORM.form_url; f.target = 'kirim';
+    const isian = {};
+    isian[FORM.entry_nama] = 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : '');
+    isian[FORM.entry_kelas] = KELAS;
+    isian[FORM.entry_bab] = BAB;
+    isian[FORM.entry_nilai] = nilai;
+    Object.entries(isian).forEach(([k, v]) => {
+      if (!k) return;
+      const inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = v;
+      f.appendChild(inp);
+    });
+    document.body.appendChild(f);
+    f.submit();
+  }
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
