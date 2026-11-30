@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tugas Susulan VII — Tugas 14: Penyelesaian PLSV</title>
+<title>Tugas 14 VII — Penyelesaian PLSV</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
@@ -8,123 +8,19 @@
   .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
-  input[type=text], select, textarea { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; background: #fff; }
-  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
-  button:disabled { background: #9db8e8; }
-  #hasil { display: none; text-align: center; }
-  #nilai { font-size: 44px; font-weight: 800; color: #2563eb; margin: 6px 0; }
   .kecil { font-size: 13px; color: #5b6b7d; }
-  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
-  .benar { color: #1a7f37; } .salah { color: #c0392b; }
-  .kunci { font-size: 14px; margin: 8px 0 0; }
   html, body { overflow-x: hidden; max-width: 100%; }
   img, svg { max-width: 100%; height: auto; }
-  input { min-width: 0; }
   .wrap, .card { max-width: 100%; }
 </style></head><body>
 <div class="wrap">
-  <div id="peringatan"></div>
   <div class="card">
-    <h1>Tugas Susulan — Penyelesaian PLSV</h1>
-    <p class="sub">Menggantikan: Tugas 14 (Penyelesaian PLSV) · Kelas VII</p>
-    <label>Nama kamu<br><input type="text" id="nama" placeholder="Tulis nama lengkap"></label>
-    <p class="kecil" style="margin-top:10px">Tiap soal dikerjakan dengan 3 cara: substitusi, sifat persamaan, dan pindah ruas. Tulis langkah pengerjaan dan jawaban akhirmu untuk setiap cara.</p>
+    <h1>Tugas 14 — Penyelesaian PLSV</h1>
+    <p class="sub">Kelas VII</p>
+    <p class="kecil">Tentukan penyelesaian dari persamaan berikut dengan cara substitusi, sifat persamaan, dan pindah ruas. Kerjakan di buku tugasmu, lalu kumpulkan kepada Bu Windarti.</p>
   </div>
-  <div class="card">
-    <p><b>1.</b> Tentukan penyelesaian dari persamaan 19 = 7 − 3<i>a</i>.</p>
-    <p style="margin:12px 0 4px"><b>Cara 1 — Substitusi</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l11" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q11" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k11" style="display:none"></p>
-    <p style="margin:12px 0 4px"><b>Cara 2 — Sifat Persamaan</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l12" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q12" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k12" style="display:none"></p>
-    <p style="margin:12px 0 4px"><b>Cara 3 — Pindah Ruas</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l13" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q13" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k13" style="display:none"></p>
-  </div>
-  <div class="card">
-    <p><b>2.</b> Tentukan penyelesaian dari persamaan <i>q</i> − 6 = 15.</p>
-    <p style="margin:12px 0 4px"><b>Cara 1 — Substitusi</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l21" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q21" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k21" style="display:none"></p>
-    <p style="margin:12px 0 4px"><b>Cara 2 — Sifat Persamaan</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l22" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q22" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k22" style="display:none"></p>
-    <p style="margin:12px 0 4px"><b>Cara 3 — Pindah Ruas</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l23" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q23" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k23" style="display:none"></p>
-  </div>
-  <div class="card">
-    <p><b>3.</b> Tentukan penyelesaian dari persamaan 6<i>x</i> + 3 = 2<i>x</i> − 5.</p>
-    <p style="margin:12px 0 4px"><b>Cara 1 — Substitusi</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l31" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q31" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k31" style="display:none"></p>
-    <p style="margin:12px 0 4px"><b>Cara 2 — Sifat Persamaan</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l32" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q32" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k32" style="display:none"></p>
-    <p style="margin:12px 0 4px"><b>Cara 3 — Pindah Ruas</b></p>
-    <label>Tulis langkah pengerjaanmu:<br><textarea id="l33" rows="3" placeholder="Tulis langkah-langkahmu…"></textarea></label>
-    <label style="display:block;margin-top:8px">Jawaban akhir:<br><input type="text" id="q33" placeholder="Tulis nilainya, contoh: -4"></label>
-    <p class="kunci" id="k33" style="display:none"></p>
-  </div>
-  <div class="card">
-    <button id="kirim" onclick="kirim()">Kirim Jawaban</button>
-    <div id="hasil">
-      <p style="margin:14px 0 0">Nilai kamu:</p>
-      <div id="nilai"></div>
-      <p class="kecil">Nilai ini sudah terkirim ke Bu Windarti. Jawaban yang benar ditandai hijau, yang salah merah — periksa lagi di bawah tiap soal.</p>
-    </div>
-  </div>
+  <div class="card"><p><b>1.</b> 23 = 8 − 3<i>a</i></p></div>
+  <div class="card"><p><b>2.</b> <i>p</i> − 5 = 17</p></div>
+  <div class="card"><p><b>3.</b> 8<i>x</i> + 2 = 4<i>x</i> − 2</p></div>
 </div>
-<script>
-  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse";
-  const ENTRY_NAMA = "entry.946061816", ENTRY_NILAI = "entry.219594803";
-  const KUNCI = ['-4', '21', '-2'];
-  const params = new URLSearchParams(location.search);
-  const namaParam = params.get("nama");
-  if (namaParam) document.getElementById("nama").value = namaParam;
-  let keluar = 0;
-  document.addEventListener("visibilitychange", function() {
-    if (document.hidden) { keluar++; }
-    else if (keluar > 0) {
-      const p = document.getElementById("peringatan");
-      p.style.display = "block";
-      p.textContent = "⚠️ Kamu meninggalkan halaman kuis " + keluar + " kali. Catatan ini ikut terkirim ke Bu Windarti.";
-    }
-  });
-  function bersih(s) { return s.replace(/[\s.,]/g, "").replace(/−/g, "-"); }
-  function kirim() {
-    const nama = document.getElementById("nama").value.trim();
-    if (!nama) { alert("Tulis namamu dulu ya."); return; }
-    let benar = 0, total = 0;
-    for (let i = 1; i <= KUNCI.length; i++) {
-      for (let j = 1; j <= 3; j++) {
-        total++;
-        const jawab = bersih(document.getElementById("q" + i + j).value);
-        const kunciEl = document.getElementById("k" + i + j);
-        kunciEl.style.display = "block";
-        if (jawab === KUNCI[i-1]) { benar++; kunciEl.innerHTML = '<span class="benar">✔ Benar — ' + KUNCI[i-1].replace("-", "−") + '</span>'; }
-        else { kunciEl.innerHTML = '<span class="salah">✘ Kurang tepat. Jawaban yang benar: ' + KUNCI[i-1].replace("-", "−") + '</span>'; }
-      }
-    }
-    const nilai = Math.round(benar / total * 100);
-    document.getElementById("nilai").textContent = nilai;
-    document.getElementById("hasil").style.display = "block";
-    document.getElementById("kirim").disabled = true;
-    const label = "SUSULAN|VII|Tugas 14 — Penyelesaian PLSV|" + nama + (keluar > 0 ? " [keluar " + keluar + "x]" : "");
-    const fd = new FormData();
-    fd.append(ENTRY_NAMA, label);
-    fd.append(ENTRY_NILAI, String(nilai));
-    fetch(FORM_URL, { method: "POST", mode: "no-cors", body: fd }).catch(function() {});
-    document.getElementById("hasil").scrollIntoView({ behavior: "smooth" });
-  }
-</script>
 </body></html>
