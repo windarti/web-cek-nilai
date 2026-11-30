@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan VIII-B — Tugas 13: Banyaknya Pemetaan</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
+  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #9db8e8; }
+  #hasil { display: none; text-align: center; }
+  #nilai { font-size: 44px; font-weight: 800; color: #2563eb; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .benar { color: #1a7f37; } .salah { color: #c0392b; }
+  .kunci { font-size: 14px; margin: 8px 0 0; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  input { min-width: 0; }
+  .wrap, .card { max-width: 100%; }
+</style></head><body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Banyaknya Pemetaan</h1>
+    <p class="sub">Menggantikan: Tugas 13 (Banyaknya pemetaan) · Kelas VIII-B</p>
+    <label>Nama kamu<br><input type="text" id="nama" placeholder="Tulis nama lengkap"></label>
+    <p class="kecil" style="margin-top:10px">Kerjakan dulu di buku tugasmu, lalu tulis jawaban akhirmu di kotak yang tersedia.</p>
+  </div>
+  <div class="card">
+    <p><b>1.</b> Diketahui A = {1, 2, 3} dan B = {a, b}. Tentukan banyak pemetaan yang mungkin dari A ke B.</p>
+    <label>Jawabanmu<br><input type="text" id="q1" inputmode="numeric" placeholder="Tulis angkanya saja"></label>
+    <p class="kunci" id="k1" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>2.</b> Diketahui A = {1, 2} dan B = {a, b, c, d}. Tentukan banyak pemetaan yang mungkin dari B ke A.</p>
+    <label>Jawabanmu<br><input type="text" id="q2" inputmode="numeric" placeholder="Tulis angkanya saja"></label>
+    <p class="kunci" id="k2" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>3.</b> Diketahui A = {p, q, r, s} dan B = {1, 2, 3}. Tentukan banyak pemetaan yang mungkin dari A ke B.</p>
+    <label>Jawabanmu<br><input type="text" id="q3" inputmode="numeric" placeholder="Tulis angkanya saja"></label>
+    <p class="kunci" id="k3" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>4.</b> Diketahui A = {1, 2, 3, 4} dan B = {a, b, c, d}. Tentukan banyak korespondensi satu-satu yang mungkin dari A ke B.</p>
+    <label>Jawabanmu<br><input type="text" id="q4" inputmode="numeric" placeholder="Tulis angkanya saja"></label>
+    <p class="kunci" id="k4" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>5.</b> Diketahui A = {merah, kuning, hijau} dan B = {apel, jeruk, mangga}. Tentukan banyak korespondensi satu-satu yang mungkin dari A ke B.</p>
+    <label>Jawabanmu<br><input type="text" id="q5" inputmode="numeric" placeholder="Tulis angkanya saja"></label>
+    <p class="kunci" id="k5" style="display:none"></p>
+  </div>
+  <div class="card">
+    <button id="kirim" onclick="kirim()">Kirim Jawaban</button>
+    <div id="hasil">
+      <p style="margin:14px 0 0">Nilai kamu:</p>
+      <div id="nilai"></div>
+      <p class="kecil">Nilai ini sudah terkirim ke Bu Windarti. Jawaban yang benar ditandai hijau, yang salah merah — periksa lagi di bawah tiap soal.</p>
+    </div>
+  </div>
+</div>
+<script>
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse";
+  const ENTRY_NAMA = "entry.946061816", ENTRY_NILAI = "entry.219594803";
+  const KUNCI = [8, 16, 81, 24, 6];
+  const params = new URLSearchParams(location.search);
+  const namaParam = params.get("nama");
+  if (namaParam) document.getElementById("nama").value = namaParam;
+  let keluar = 0;
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden) { keluar++; }
+    else if (keluar > 0) {
+      const p = document.getElementById("peringatan");
+      p.style.display = "block";
+      p.textContent = "⚠️ Kamu meninggalkan halaman kuis " + keluar + " kali. Catatan ini ikut terkirim ke Bu Windarti.";
+    }
+  });
+  function bersih(s) { return s.replace(/[\s.,]/g, "").replace(/−/g, "-"); }
+  function kirim() {
+    const nama = document.getElementById("nama").value.trim();
+    if (!nama) { alert("Tulis namamu dulu ya."); return; }
+    let benar = 0;
+    for (let i = 1; i <= KUNCI.length; i++) {
+      const jawab = bersih(document.getElementById("q" + i).value);
+      const kunciEl = document.getElementById("k" + i);
+      kunciEl.style.display = "block";
+      if (jawab === String(KUNCI[i-1])) { benar++; kunciEl.innerHTML = '<span class="benar">✔ Benar — ' + KUNCI[i-1] + '</span>'; }
+      else { kunciEl.innerHTML = '<span class="salah">✘ Kurang tepat. Jawaban yang benar: ' + KUNCI[i-1] + '</span>'; }
+    }
+    const nilai = Math.round(benar / KUNCI.length * 100);
+    document.getElementById("nilai").textContent = nilai;
+    document.getElementById("hasil").style.display = "block";
+    document.getElementById("kirim").disabled = true;
+    const label = "SUSULAN|VIII-B|Tugas 13 — Banyaknya Pemetaan|" + nama + (keluar > 0 ? " [keluar " + keluar + "x]" : "");
+    const fd = new FormData();
+    fd.append(ENTRY_NAMA, label);
+    fd.append(ENTRY_NILAI, String(nilai));
+    fetch(FORM_URL, { method: "POST", mode: "no-cors", body: fd }).catch(function() {});
+    document.getElementById("hasil").scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+</body></html>
