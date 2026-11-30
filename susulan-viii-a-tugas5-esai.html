@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan — Kelas VIII-A — Tugas 5: Barisan dan Deret Geometri</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f4f7fb; color: #1c2733; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(31,59,99,.10); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 2px; color: #1f3b63; }
+  .sub { font-size: 15px; color: #41546b; margin: 0 0 6px; }
+  .note { font-size: 13px; color: #5b6b7d; margin: 0; }
+  label.nama { display: block; font-size: 13px; color: #41546b; margin: 10px 0 4px; }
+  input[type=text] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #c9d4e2; border-radius: 8px; }
+  .q { margin: 0 0 20px; }
+  .q p { font-size: 16px; margin: 0 0 8px; line-height: 1.45; }
+  .q .num { font-weight: 700; color: #1f3b63; }
+  .isian { margin: 0 0 10px; }
+  .isian label { display: block; font-size: 14px; color: #41546b; margin: 0 0 4px; }
+  .isian input.jawab { width: 200px; max-width: 100%; }
+  .isian input.benar { border-color: #2e7d32; background: #eef7ee; }
+  .isian input.salah { border-color: #c62828; background: #fdeeee; }
+  .kunci { display: none; font-size: 13px; color: #2e7d32; margin-top: 4px; }
+  button { width: 100%; padding: 14px; font-size: 17px; font-weight: 700; color: #fff; background: #1f3b63; border: 0; border-radius: 12px; cursor: pointer; }
+  button:disabled { background: #93a5bb; }
+  #hasil { display: none; text-align: center; }
+  #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Kelas VIII-A</h1>
+    <p class="sub">Tugas 5: Barisan dan Deret Geometri</p>
+    <p class="note">Menggantikan: Tugas 5 (Barisan dan deret geometri). Kerjakan di buku dulu, lalu ketik jawaban akhirmu di kotak yang tersedia.</p>
+    <label class="nama" for="nama">Nama kamu</label>
+    <input type="text" id="nama" autocomplete="name" placeholder="Tulis nama lengkapmu">
+  </div>
+  <div class="card" id="soalbox"></div>
+  <div class="card" id="hasil">
+    <p class="sub">Nilaimu</p>
+    <div id="skor">0</div>
+    <p id="benar" class="kecil"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <button id="selesai">Selesai — Kirim Nilai</button>
+</div>
+<iframe name="kirim" style="display:none"></iframe>
+<script>
+const SOAL = [{"tanya": "Diketahui barisan geometri: 5, 15, 45, …. Tentukan:", "isian": [["Suku ke-6", 1215], ["Jumlah 6 suku pertama", 1820]]}, {"tanya": "Diketahui barisan geometri: 2, 10, 50, …. Tentukan:", "isian": [["Suku ke-5", 1250], ["Jumlah 5 suku pertama", 1562]]}];
+const FORM = {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", "entry_nama": "entry.946061816", "entry_nilai": "entry.219594803"};
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '⚠️ Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaEl = document.getElementById('nama');
+if (params.get('nama')) namaEl.value = params.get('nama');
+const box = document.getElementById('soalbox');
+SOAL.forEach((s, i) => {
+  const d = document.createElement('div');
+  d.className = 'q';
+  let h = '<p><span class="num">' + (i+1) + '.</span> ' + s.tanya + '</p>';
+  s.isian.forEach((it, j) => {
+    h += '<div class="isian"><label for="j' + i + '_' + j + '">' + it[0] + '</label>'
+       + '<input type="text" class="jawab" id="j' + i + '_' + j + '" autocomplete="off" placeholder="Jawabanmu">'
+       + '<div class="kunci" id="k' + i + '_' + j + '">Jawaban yang benar: ' + it[1] + '</div></div>';
+  });
+  d.innerHTML = h;
+  box.appendChild(d);
+});
+function normalisasi(v) {
+  return v.trim().replace(/\u2212/g, '-').replace(/\s+/g, '').replace(/\./g, '').replace(/,/g, '');
+}
+document.getElementById('selesai').addEventListener('click', () => {
+  const nama = namaEl.value.trim();
+  if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
+  let total = 0, benar = 0, kosong = 0;
+  SOAL.forEach((s, i) => s.isian.forEach((it, j) => {
+    total++;
+    const inp = document.getElementById('j' + i + '_' + j);
+    const v = normalisasi(inp.value);
+    if (v === '') kosong++;
+    else if (parseFloat(v) === it[1]) benar++;
+  }));
+  if (kosong > 0 && !confirm('Masih ada ' + kosong + ' jawaban yang kosong. Tetap kirim?')) return;
+  sudahKirim = true;
+  const nilai = Math.round(benar / total * 100);
+  SOAL.forEach((s, i) => s.isian.forEach((it, j) => {
+    const inp = document.getElementById('j' + i + '_' + j);
+    const ok = parseFloat(normalisasi(inp.value)) === it[1];
+    inp.classList.add(ok ? 'benar' : 'salah');
+    inp.disabled = true;
+    if (!ok) document.getElementById('k' + i + '_' + j).style.display = 'block';
+  }));
+  document.getElementById('skor').textContent = nilai;
+  document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + total + ' jawaban.';
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '⚠️ Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  const btn = document.getElementById('selesai');
+  btn.disabled = true; btn.textContent = 'Sudah terkirim';
+  if (FORM.form_url) {
+    const f = document.createElement('form');
+    f.method = 'POST'; f.action = FORM.form_url; f.target = 'kirim';
+    const isian = {};
+    isian[FORM.entry_nama] = 'SUSULAN|VIII-A|Tugas 3 \u2014 Barisan dan Deret Aritmetika|' + nama;
+    isian[FORM.entry_nilai] = nilai;
+    Object.entries(isian).forEach(([k, v]) => {
+      const inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = v;
+      f.appendChild(inp);
+    });
+    document.body.appendChild(f);
+    f.submit();
+  }
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
