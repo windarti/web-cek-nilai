@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan VIII-B — Tugas 15: Menentukan Gradien</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
+  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #9db8e8; }
+  #hasil { display: none; text-align: center; }
+  #nilai { font-size: 44px; font-weight: 800; color: #2563eb; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .benar { color: #1a7f37; } .salah { color: #c0392b; }
+  .kunci { font-size: 14px; margin: 8px 0 0; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  input { min-width: 0; }
+  .wrap, .card { max-width: 100%; }
+</style></head><body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Menentukan Gradien</h1>
+    <p class="sub">Menggantikan: Tugas 15 (Menentukan gradien) · Kelas VIII-B</p>
+    <label>Nama kamu<br><input type="text" id="nama" placeholder="Tulis nama lengkap"></label>
+  </div>
+  <div class="card">
+    <p><b>1. Tentukanlah gradien dari garis-garis berikut.</b></p>
+    <svg viewBox="0 0 340 220" style="width:100%;height:auto;display:block">
+<line x1="26" y1="194" x2="26" y2="14" stroke="#eef2f7"/>
+<text x="26" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">-5</text>
+<line x1="56" y1="194" x2="56" y2="14" stroke="#eef2f7"/>
+<text x="56" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">-4</text>
+<line x1="86" y1="194" x2="86" y2="14" stroke="#eef2f7"/>
+<text x="86" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">-3</text>
+<line x1="116" y1="194" x2="116" y2="14" stroke="#eef2f7"/>
+<text x="116" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">-2</text>
+<line x1="146" y1="194" x2="146" y2="14" stroke="#eef2f7"/>
+<text x="146" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">-1</text>
+<line x1="176" y1="194" x2="176" y2="14" stroke="#eef2f7"/>
+<text x="176" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">0</text>
+<line x1="206" y1="194" x2="206" y2="14" stroke="#eef2f7"/>
+<text x="206" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">1</text>
+<line x1="236" y1="194" x2="236" y2="14" stroke="#eef2f7"/>
+<text x="236" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">2</text>
+<line x1="266" y1="194" x2="266" y2="14" stroke="#eef2f7"/>
+<text x="266" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">3</text>
+<line x1="296" y1="194" x2="296" y2="14" stroke="#eef2f7"/>
+<text x="296" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">4</text>
+<line x1="326" y1="194" x2="326" y2="14" stroke="#eef2f7"/>
+<text x="326" y="150" font-size="10" fill="#5b6b7d" text-anchor="middle">5</text>
+<line x1="26" y1="194" x2="326" y2="194" stroke="#eef2f7"/>
+<text x="171" y="197" font-size="10" fill="#5b6b7d" text-anchor="end">-2</text>
+<line x1="26" y1="164" x2="326" y2="164" stroke="#eef2f7"/>
+<text x="171" y="167" font-size="10" fill="#5b6b7d" text-anchor="end">-1</text>
+<line x1="26" y1="134" x2="326" y2="134" stroke="#eef2f7"/>
+<line x1="26" y1="104" x2="326" y2="104" stroke="#eef2f7"/>
+<text x="171" y="107" font-size="10" fill="#5b6b7d" text-anchor="end">1</text>
+<line x1="26" y1="74" x2="326" y2="74" stroke="#eef2f7"/>
+<text x="171" y="77" font-size="10" fill="#5b6b7d" text-anchor="end">2</text>
+<line x1="26" y1="44" x2="326" y2="44" stroke="#eef2f7"/>
+<text x="171" y="47" font-size="10" fill="#5b6b7d" text-anchor="end">3</text>
+<line x1="26" y1="14" x2="326" y2="14" stroke="#eef2f7"/>
+<text x="171" y="17" font-size="10" fill="#5b6b7d" text-anchor="end">4</text>
+<line x1="26" y1="134" x2="326" y2="134" stroke="#33475c" stroke-width="2"/>
+<line x1="176" y1="194" x2="176" y2="14" stroke="#33475c" stroke-width="2"/>
+<text x="322" y="128" font-size="12" fill="#33475c" font-style="italic">x</text>
+<text x="182" y="26" font-size="12" fill="#33475c" font-style="italic">y</text>
+<line x1="236" y1="134" x2="236" y2="104" stroke="#74c0fc" stroke-dasharray="4 3"/>
+<line x1="176" y1="104" x2="236" y2="104" stroke="#74c0fc" stroke-dasharray="4 3"/>
+<line x1="206" y1="134" x2="206" y2="44" stroke="#74c0fc" stroke-dasharray="4 3"/>
+<line x1="176" y1="44" x2="206" y2="44" stroke="#74c0fc" stroke-dasharray="4 3"/>
+<line x1="146" y1="134" x2="146" y2="104" stroke="#74c0fc" stroke-dasharray="4 3"/>
+<line x1="146" y1="104" x2="176" y2="104" stroke="#74c0fc" stroke-dasharray="4 3"/>
+<line x1="146" y1="149.0" x2="314.0" y2="65.0" stroke="#f08c00" stroke-width="2.5"/>
+<line x1="161.0" y1="-1.0" x2="308.0" y2="146.0" stroke="#d6336c" stroke-width="2.5"/>
+<line x1="119.0" y1="50.00000000000001" x2="188.0" y2="188.0" stroke="#2f9e44" stroke-width="2.5"/>
+<text x="318.0" y="69.0" font-size="13" font-style="italic" fill="#f08c00">k</text>
+<text x="149.0" y="-5.0" font-size="13" font-style="italic" fill="#d6336c">m</text>
+<text x="107.0" y="46.00000000000001" font-size="13" font-style="italic" fill="#2f9e44">l</text>
+</svg>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis k =</span><input type="text" id="g1k" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis l =</span><input type="text" id="g1l" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis m =</span><input type="text" id="g1m" placeholder="" style="flex:1"></div>
+    <p class="kunci" id="k1" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>2. Tentukan gradien dan kedudukan pasangan garis berikut.</b></p>
+    <p style="margin:12px 0 4px">a. Garis 1 melalui (0, 0) dan (3, 2); Garis 2 melalui (0, 4) dan (3, 6).</p>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien Garis 1 =</span><input type="text" id="g2am1" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien Garis 2 =</span><input type="text" id="g2am2" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Kedudukan kedua garis:</span><input type="text" id="g2aked" placeholder="sejajar / tegak lurus / berpotongan" style="flex:1"></div>
+    <p style="margin:12px 0 4px">b. Garis 1 melalui (0, 0) dan (2, −1); Garis 2 melalui (0, 1) dan (1, 3).</p>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien Garis 1 =</span><input type="text" id="g2bm1" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien Garis 2 =</span><input type="text" id="g2bm2" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Kedudukan kedua garis:</span><input type="text" id="g2bked" placeholder="sejajar / tegak lurus / berpotongan" style="flex:1"></div>
+    <p class="kunci" id="k2" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>3. Tentukan gradien dan kedudukan dua garis dari persamaan berikut.</b></p>
+    <p style="margin:12px 0 4px">a. y = 2x + 4 dan 2y = −x + 8</p>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis pertama =</span><input type="text" id="g3am1" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis kedua =</span><input type="text" id="g3am2" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Kedudukan kedua garis:</span><input type="text" id="g3aked" placeholder="sejajar / tegak lurus / berpotongan" style="flex:1"></div>
+    <p style="margin:12px 0 4px">b. 3y = −15x + 18 dan 10x + 2y − 12 = 0</p>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis pertama =</span><input type="text" id="g3bm1" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Gradien garis kedua =</span><input type="text" id="g3bm2" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">Kedudukan kedua garis:</span><input type="text" id="g3bked" placeholder="sejajar / tegak lurus / berpotongan" style="flex:1"></div>
+    <p class="kunci" id="k3" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>4. Jika diketahui persamaan garis 2y = 10x + 4, maka:</b></p>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">a. Gradien (m<sub>1</sub>) garis tersebut =</span><input type="text" id="g4a" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">b. Gradien garis yang sejajar =</span><input type="text" id="g4b" placeholder="" style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="min-width:150px">c. Gradien garis yang tegak lurus =</span><input type="text" id="g4c" placeholder="" style="flex:1"></div>
+    <p class="kunci" id="k4" style="display:none"></p>
+  </div>
+  <div class="card"><button id="kirim" disabled>Periksa &amp; Kirim Nilai</button></div>
+  <div class="card" id="hasil">
+    <div>Nilai kamu</div><div id="nilai">0</div>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <iframe name="kirimframe" style="display:none"></iframe>
+</div>
+<script>
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '\u26a0\ufe0f Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaParam = params.get('nama');
+if (namaParam) document.getElementById('nama').value = namaParam;
+const FORM = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", entry_nama: "entry.946061816", entry_nilai: "entry.219594803" };
+const SEMUA_INPUT = ['g1k','g1l','g1m','g2am1','g2am2','g2aked','g2bm1','g2bm2','g2bked','g3am1','g3am2','g3aked','g3bm1','g3bm2','g3bked','g4a','g4b','g4c'];
+function cekKirim() {
+  document.getElementById('kirim').disabled = !SEMUA_INPUT.every(id => document.getElementById(id).value.trim() !== '');
+}
+SEMUA_INPUT.forEach(id => document.getElementById(id).addEventListener('input', cekKirim));
+function nilaiAngka(s) {
+  s = String(s).trim().replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, '');
+  if (s.includes('/')) {
+    const [a, b] = s.split('/');
+    const pa = parseFloat(a), pb = parseFloat(b);
+    return (isNaN(pa) || isNaN(pb) || pb === 0) ? NaN : pa / pb;
+  }
+  return parseFloat(s);
+}
+function cekAngka(id, benar) {
+  const v = nilaiAngka(document.getElementById(id).value);
+  return !isNaN(v) && Math.abs(v - benar) < 0.001;
+}
+function cekKed(id, daftar) {
+  const v = document.getElementById(id).value.trim().toLowerCase().replace(/\s+/g, ' ');
+  return daftar.includes(v);
+}
+function kunci(id, ok, teks) {
+  const el = document.getElementById(id);
+  el.innerHTML = '<span class="' + (ok ? 'benar' : 'salah') + '">' + teks + '</span>';
+  el.style.display = 'block';
+}
+document.getElementById('kirim').addEventListener('click', () => {
+  const nama = document.getElementById('nama').value.trim();
+  if (!nama) { alert('Tulis nama kamu dulu ya.'); return; }
+  sudahKirim = true;
+  let benar = 0;
+  const c1 = [cekAngka('g1k', 0.5), cekAngka('g1l', -2), cekAngka('g1m', -1)];
+  benar += c1.filter(Boolean).length;
+  kunci('k1', c1.every(Boolean), c1.every(Boolean) ? 'Benar!' : 'Jawaban yang benar: gradien garis k = 1/2, garis l = \u22122, garis m = \u22121.');
+  const c2 = [cekAngka('g2am1', 2/3), cekAngka('g2am2', 2/3), cekKed('g2aked', ['sejajar']),
+              cekAngka('g2bm1', -0.5), cekAngka('g2bm2', 2), cekKed('g2bked', ['tegak lurus'])];
+  benar += c2.filter(Boolean).length;
+  kunci('k2', c2.every(Boolean), c2.every(Boolean) ? 'Benar!' : 'Jawaban yang benar: a. gradien Garis 1 = 2/3, Garis 2 = 2/3, kedudukan sejajar. b. gradien Garis 1 = \u22121/2, Garis 2 = 2, kedudukan tegak lurus.');
+  const c3 = [cekAngka('g3am1', 2), cekAngka('g3am2', -0.5), cekKed('g3aked', ['tegak lurus']),
+              cekAngka('g3bm1', -5), cekAngka('g3bm2', -5), cekKed('g3bked', ['sejajar', 'berimpit'])];
+  benar += c3.filter(Boolean).length;
+  kunci('k3', c3.every(Boolean), c3.every(Boolean) ? 'Benar!' : 'Jawaban yang benar: a. gradien 2 dan \u22121/2, kedudukan tegak lurus. b. gradien \u22125 dan \u22125, kedudukan berimpit (sejajar).');
+  const c4 = [cekAngka('g4a', 5), cekAngka('g4b', 5), cekAngka('g4c', -0.2)];
+  benar += c4.filter(Boolean).length;
+  kunci('k4', c4.every(Boolean), c4.every(Boolean) ? 'Benar!' : 'Jawaban yang benar: a. m\u2081 = 5. b. sejajar = 5. c. tegak lurus = \u22121/5.');
+  const nilai = Math.round(benar / 18 * 100);
+  document.getElementById('nilai').textContent = nilai;
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  document.getElementById('kirim').style.display = 'none';
+  const isian = {};
+  isian[FORM.entry_nama] = 'SUSULAN|VIII-B|Tugas 15 \u2014 Menentukan Gradien|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : '');
+  isian[FORM.entry_nilai] = String(nilai);
+  const form = document.createElement('form');
+  form.method = 'POST'; form.action = FORM.url; form.target = 'kirimframe';
+  Object.entries(isian).forEach(([k, v]) => {
+    const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i);
+  });
+  document.body.appendChild(form); form.submit(); form.remove();
+});
+</script></body></html>
