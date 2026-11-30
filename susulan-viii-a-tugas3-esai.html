@@ -28,10 +28,12 @@
   #hasil { display: none; text-align: center; }
   #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
   .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div id="peringatan"></div>
   <div class="card">
     <h1>Tugas Susulan — Kelas VIII-A</h1>
     <p class="sub">Tugas 3: Barisan dan Deret Aritmetika</p>
@@ -44,6 +46,7 @@
     <p class="sub">Nilaimu</p>
     <div id="skor">0</div>
     <p id="benar" class="kecil"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
     <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
   </div>
   <button id="selesai">Selesai — Kirim Nilai</button>
@@ -52,6 +55,16 @@
 <script>
 const SOAL = [{"tanya": "Diketahui barisan aritmetika: 4, 9, 14, 19, …. Tentukan:", "isian": [["Suku ke-12", 59], ["Suku ke-18", 89]]}, {"tanya": "Dalam gedung bioskop terdapat banyak kursi. Pada barisan pertama adalah 22 buah kursi. Selisih kursi antar baris adalah 3 buah. Berapa banyak kursi pada baris ke-14?", "isian": [["Banyak kursi baris ke-14", 61]]}, {"tanya": "Diketahui barisan aritmetika: 3, 6, 9, 12, 15, …. Tentukan:", "isian": [["Suku ke-20", 60], ["Jumlah 20 suku pertama", 630]]}];
 const FORM = {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", "entry_nama": "entry.946061816", "entry_nilai": "entry.219594803"};
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '⚠️ Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
 const params = new URLSearchParams(location.search);
 const namaEl = document.getElementById('nama');
 if (params.get('nama')) namaEl.value = params.get('nama');
@@ -83,6 +96,7 @@ document.getElementById('selesai').addEventListener('click', () => {
     else if (parseFloat(v) === it[1]) benar++;
   }));
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' jawaban yang kosong. Tetap kirim?')) return;
+  sudahKirim = true;
   const nilai = Math.round(benar / total * 100);
   SOAL.forEach((s, i) => s.isian.forEach((it, j) => {
     const inp = document.getElementById('j' + i + '_' + j);
@@ -93,6 +107,7 @@ document.getElementById('selesai').addEventListener('click', () => {
   }));
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + total + ' jawaban.';
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '⚠️ Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';
   const btn = document.getElementById('selesai');
   btn.disabled = true; btn.textContent = 'Sudah terkirim';

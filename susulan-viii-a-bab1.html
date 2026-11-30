@@ -25,10 +25,12 @@
   #hasil { display: none; text-align: center; }
   #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
   .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div id="peringatan"></div>
   <div class="card">
     <h1>Tugas Susulan — Kelas VIII-A</h1>
     <p class="sub">Bab 1: Pola Bilangan</p>
@@ -42,6 +44,7 @@
     <p class="sub">Nilaimu</p>
     <div id="skor">0</div>
     <p id="benar" class="kecil"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
     <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
   </div>
   <button id="selesai">Selesai — Lihat Nilai</button>
@@ -52,6 +55,16 @@ const SOAL = [{"tanya": "Banyak segitiga hitam pada gambar ke-5 adalah …", "op
 const KELAS = "VIII-A";
 const BAB = "Bab 1 — Pola Bilangan";
 const FORM = {"form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", "entry_nama": "entry.946061816", "entry_kelas": "", "entry_bab": "", "entry_nilai": "entry.219594803"};
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '⚠️ Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
 const params = new URLSearchParams(location.search);
 const namaEl = document.getElementById('nama');
 if (params.get('nama')) namaEl.value = params.get('nama');
@@ -77,9 +90,11 @@ document.getElementById('selesai').addEventListener('click', () => {
     else if (parseInt(pilih.value, 10) === s.kunci) benar++;
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap selesai?')) return;
+  sudahKirim = true;
   const nilai = benar * 10;
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + SOAL.length + ' soal.';
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '⚠️ Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
   document.getElementById('hasil').style.display = 'block';
   document.getElementById('selesai').disabled = true;
   document.getElementById('selesai').textContent = 'Sudah terkirim';
@@ -87,7 +102,7 @@ document.getElementById('selesai').addEventListener('click', () => {
     const f = document.createElement('form');
     f.method = 'POST'; f.action = FORM.form_url; f.target = 'kirim';
     const isian = {};
-    isian[FORM.entry_nama] = 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama;
+    isian[FORM.entry_nama] = 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : '');
     isian[FORM.entry_kelas] = KELAS;
     isian[FORM.entry_bab] = BAB;
     isian[FORM.entry_nilai] = nilai;
