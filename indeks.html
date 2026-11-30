@@ -535,6 +535,7 @@
 
       var PETA_SUSULAN_VII = {
         "Tugas 1": "susulan-vii-bab1.html",
+        "Tugas 2": "susulan-vii-tugas2.html?nama=<nama siswa>",
         "Tugas 3": "susulan-vii-bab1.html",
         "Tugas 4": "susulan-vii-bab1.html",
         "Tugas 5": "susulan-vii-bab2.html",
@@ -586,6 +587,8 @@
         if (!peta) return null;
         var berkas = peta[jenis];
         if (!berkas) return null;
+        if (berkas.indexOf("<nama siswa>") >= 0) return berkas.replace("<nama siswa>", encodeURIComponent(namaSiswa));
+        if (berkas.indexOf("?nama=") >= 0) return berkas + encodeURIComponent(namaSiswa);
         return berkas + "?nama=" + encodeURIComponent(namaSiswa);
       }
 
