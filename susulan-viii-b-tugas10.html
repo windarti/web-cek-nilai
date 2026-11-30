@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan VIII-B — Tugas 10: Penyajian Relasi</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
+  input[type=text], textarea { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  textarea { min-height: 64px; resize: vertical; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #9db8e8; }
+  button.pilihan { width: auto; padding: 9px 14px; font-size: 14px; background: #eef2f8; color: #1c2733; border: 1px solid #c4d0de; }
+  button.pilihan.aktif { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .petunjuk { font-size: 15px; font-weight: 600; margin: 8px 0; }
+  #hasil { display: none; text-align: center; }
+  #nilai { font-size: 44px; font-weight: 800; color: #2563eb; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .benar { color: #1a7f37; } .salah { color: #c0392b; }
+  .kunci { font-size: 14px; margin: 8px 0 0; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  input, textarea { min-width: 0; }
+  .wrap, .card { max-width: 100%; }
+</style></head><body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Penyajian Relasi</h1>
+    <p class="sub">Menggantikan: Tugas 10 (Penyajian Relasi) · Kelas VIII-B</p>
+    <label>Nama kamu<br><input type="text" id="nama" placeholder="Tulis nama lengkap"></label>
+  </div>
+  <div class="card">
+    <p>Pak Idris mempunyai 3 anak, bernama Faisal, Abu, dan Riski. Pak Sugandar mempunyai 2 orang anak bernama Sunaida dan Firman. Pak Qaim mempunyai seorang anak yang bernama Wafi.</p>
+    <p><b>a. Tentukan himpunan A, himpunan B, dan relasinya.</b></p>
+    <p style="margin:10px 0 4px">Himpunan A:</p>
+    <textarea id="himpA" placeholder="Tulis nama-namanya, pisahkan dengan koma"></textarea>
+    <p style="margin:10px 0 4px">Himpunan B:</p>
+    <textarea id="himpB" placeholder="Tulis nama-namanya, pisahkan dengan koma"></textarea>
+    <p style="margin:10px 0 4px">Relasi dari himpunan A ke himpunan B adalah:</p>
+    <input type="text" id="relasi" placeholder="Nama relasi">
+    <p class="kunci" id="kA" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>b. Gambarlah diagram panah dari relasi tersebut.</b></p>
+    <p style="margin:8px 0">Pada diagram ini, himpunan A saya adalah:</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button type="button" class="pilihan aktif" id="pilihAyah">ayah</button>
+      <button type="button" class="pilihan" id="pilihAnak">anak</button>
+    </div>
+    <p class="petunjuk" id="petunjukPanah">Ketuk nama di himpunan A, lalu ketuk pasangannya di himpunan B untuk membuat panah. Ketuk pasangan yang sama lagi untuk menghapus panah.</p>
+    <div id="wadahPanah"></div>
+    <p class="kunci" id="kB" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>c. Gambarlah diagram Kartesius dari relasi tersebut.</b></p>
+    <p style="margin:8px 0">Sumbu X saya adalah:</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button type="button" class="pilihan aktif" id="pilihXAyah">ayah</button>
+      <button type="button" class="pilihan" id="pilihXAnak">anak</button>
+    </div>
+    <p class="kecil" id="keteranganSumbu" style="margin:0 0 8px">Sumbu X: ayah · Sumbu Y: anak</p>
+    <p class="petunjuk">Ketuk pada pertemuan kolom sumbu X dan baris sumbu Y untuk memberi titik. Ketuk lagi untuk menghapus.</p>
+    <div id="wadahKartesius"></div>
+    <p class="kunci" id="kC" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>d. Tuliskan pasangan berurutannya.</b></p>
+    <textarea id="pasangan" placeholder="Contoh: (Pak Idris, Faisal), (Pak Idris, Abu), ..."></textarea>
+    <p class="kunci" id="kD" style="display:none"></p>
+  </div>
+  <div class="card"><button id="kirim" disabled>Periksa &amp; Kirim Nilai</button></div>
+  <div class="card" id="hasil">
+    <div>Nilai kamu</div><div id="nilai">0</div>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <iframe name="kirimframe" style="display:none"></iframe>
+</div>
+<script>
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '\u26a0\ufe0f Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaParam = params.get('nama');
+if (namaParam) document.getElementById('nama').value = namaParam;
+const FORM = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse", entry_nama: "entry.946061816", entry_nilai: "entry.219594803" };
+const AYAH = ["Pak Idris", "Pak Sugandar", "Pak Qaim"], ANAK = ["Faisal", "Abu", "Riski", "Sunaida", "Firman", "Wafi"], PASANGAN_BENAR = [[0, 0], [0, 1], [0, 2], [1, 3], [1, 4], [2, 5]];
+const NS = "http://www.w3.org/2000/svg";
+let bAadalahAyah = true;
+let cXadalahAyah = true;
+const panah = new Set(); let dipilih = null;
+const titikK = new Set();
+function daftarA() { return bAadalahAyah ? AYAH : ANAK; }
+function daftarX() { return cXadalahAyah ? AYAH : ANAK; }
+function daftarB() { return bAadalahAyah ? ANAK : AYAH; }
+function daftarY() { return cXadalahAyah ? ANAK : AYAH; }
+function kunciPasangan(iA, iB) { return bAadalahAyah ? iA + '-' + iB : iB + '-' + iA; }
+function kunciPasanganC(iX, iY) { return cXadalahAyah ? iX + '-' + iY : iY + '-' + iX; }
+function cekKirim() {
+  const tertulis = ['himpA', 'himpB', 'relasi', 'pasangan'].every(id => document.getElementById(id).value.trim() !== '');
+  document.getElementById('kirim').disabled = !(tertulis && panah.size > 0 && titikK.size > 0);
+}
+function buatEl(nama, attrs) {
+  const e = document.createElementNS(NS, nama);
+  Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+  return e;
+}
+function gambarPanah() {
+  const A = daftarA(), B = daftarB();
+  const W = 460, H = Math.max(A.length, B.length) * 56 + 60;
+  const svg = buatEl('svg', { viewBox: '0 0 ' + W + ' ' + H, style: 'width:100%;height:auto;display:block;touch-action:manipulation' });
+  const defs = buatEl('defs', {});
+  defs.innerHTML = '<marker id="ujung" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/></marker>';
+  svg.appendChild(defs);
+  const tA = buatEl('text', { x: 80, y: 18, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }); tA.textContent = 'Himpunan A'; svg.appendChild(tA);
+  const tB = buatEl('text', { x: 380, y: 18, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }); tB.textContent = 'Himpunan B'; svg.appendChild(tB);
+  const yA = i => 30 + i * ((H - 70) / Math.max(A.length - 1, 1)) * (A.length > 1 ? 1 : 0) + (A.length === 1 ? (H - 70) / 2 : 0);
+  const yB = j => 30 + j * ((H - 70) / Math.max(B.length - 1, 1)) * (B.length > 1 ? 1 : 0) + (B.length === 1 ? (H - 70) / 2 : 0);
+  panah.forEach(k => {
+    const [ia, ib] = k.split('-').map(Number);
+    const iA = bAadalahAyah ? ia : ib, iB = bAadalahAyah ? ib : ia;
+    svg.appendChild(buatEl('line', { x1: 150, y1: yA(iA) + 18, x2: 306, y2: yB(iB) + 18, stroke: '#2563eb', 'stroke-width': 2, 'marker-end': 'url(#ujung)' }));
+  });
+  A.forEach((n, i) => {
+    const g = buatEl('g', { style: 'cursor:pointer' });
+    g.appendChild(buatEl('rect', { x: 10, y: yA(i), width: 140, height: 36, rx: 8, fill: i === dipilih ? '#cfe0ff' : '#eef4ff', stroke: '#2563eb', 'stroke-width': 1.5 }));
+    const t = buatEl('text', { x: 80, y: yA(i) + 23, 'font-size': 14, 'text-anchor': 'middle' }); t.textContent = n; g.appendChild(t);
+    g.addEventListener('click', () => { dipilih = i; gambarPanah(); });
+    svg.appendChild(g);
+  });
+  B.forEach((n, j) => {
+    const g = buatEl('g', { style: 'cursor:pointer' });
+    g.appendChild(buatEl('rect', { x: 310, y: yB(j), width: 140, height: 36, rx: 8, fill: '#fff7e6', stroke: '#e8a13a', 'stroke-width': 1.5 }));
+    const t = buatEl('text', { x: 380, y: yB(j) + 23, 'font-size': 14, 'text-anchor': 'middle' }); t.textContent = n; g.appendChild(t);
+    g.addEventListener('click', () => {
+      if (dipilih === null) return;
+      const k = kunciPasangan(dipilih, j);
+      if (panah.has(k)) panah.delete(k); else panah.add(k);
+      gambarPanah();
+    });
+    svg.appendChild(g);
+  });
+  document.getElementById('wadahPanah').innerHTML = '';
+  document.getElementById('wadahPanah').appendChild(svg);
+  document.getElementById('petunjukPanah').textContent = dipilih === null
+    ? 'Ketuk nama di himpunan A, lalu ketuk pasangannya di himpunan B untuk membuat panah. Ketuk pasangan yang sama lagi untuk menghapus panah.'
+    : A[dipilih] + ' dipilih. Sekarang ketuk pasangannya di himpunan B.';
+  cekKirim();
+}
+function gambarKartesius() {
+  const A = daftarX(), B = daftarY();
+  const gx = 120, gy = 24, langkahX = 300 / Math.max(A.length, 1), langkahY = 300 / Math.max(B.length, 1);
+  const W = gx + 300 + 24, H = gy + 300 + 54;
+  const svg = buatEl('svg', { viewBox: '0 0 ' + W + ' ' + H, style: 'width:100%;height:auto;display:block;touch-action:manipulation' });
+  const xPos = i => gx + (i + 1) * langkahX - langkahX / 2;
+  const yPos = j => gy + 300 - ((j + 1) * langkahY - langkahY / 2);
+  A.forEach((n, i) => {
+    svg.appendChild(buatEl('line', { x1: xPos(i), y1: gy, x2: xPos(i), y2: gy + 300, stroke: '#d7dee8' }));
+    svg.appendChild(buatEl('line', { x1: xPos(i), y1: gy + 300 - 5, x2: xPos(i), y2: gy + 300 + 5, stroke: '#33475c', 'stroke-width': 2 }));
+    const t = buatEl('text', { x: xPos(i), y: gy + 320, 'font-size': 11, 'text-anchor': 'middle' }); t.textContent = n; svg.appendChild(t);
+  });
+  B.forEach((n, j) => {
+    svg.appendChild(buatEl('line', { x1: gx, y1: yPos(j), x2: gx + 300, y2: yPos(j), stroke: '#d7dee8' }));
+    svg.appendChild(buatEl('line', { x1: gx - 5, y1: yPos(j), x2: gx + 5, y2: yPos(j), stroke: '#33475c', 'stroke-width': 2 }));
+    const t = buatEl('text', { x: gx - 10, y: yPos(j) + 4, 'font-size': 11, 'text-anchor': 'end' }); t.textContent = n; svg.appendChild(t);
+  });
+  svg.appendChild(buatEl('line', { x1: gx, y1: gy + 300, x2: gx + 300, y2: gy + 300, stroke: '#33475c', 'stroke-width': 2 }));
+  svg.appendChild(buatEl('line', { x1: gx, y1: gy, x2: gx, y2: gy + 300, stroke: '#33475c', 'stroke-width': 2 }));
+  const tX = buatEl('text', { x: gx + 150, y: gy + 344, 'font-size': 13, 'font-style': 'italic', 'text-anchor': 'middle' }); tX.textContent = 'Sumbu X'; svg.appendChild(tX);
+  const tY = buatEl('text', { x: 16, y: gy + 150, 'font-size': 13, 'font-style': 'italic', transform: 'rotate(-90 16 ' + (gy + 150) + ')', 'text-anchor': 'middle' }); tY.textContent = 'Sumbu Y'; svg.appendChild(tY);
+  titikK.forEach(k => {
+    const [ia, ib] = k.split('-').map(Number);
+    const iA = cXadalahAyah ? ia : ib, iB = cXadalahAyah ? ib : ia;
+    svg.appendChild(buatEl('circle', { cx: xPos(iA), cy: yPos(iB), r: 7, fill: '#2563eb', stroke: '#fff', 'stroke-width': 2 }));
+  });
+  A.forEach((n, i) => B.forEach((m, j) => {
+    const c = buatEl('circle', { cx: xPos(i), cy: yPos(j), r: Math.min(langkahX, langkahY) / 2, fill: 'transparent', style: 'cursor:pointer' });
+    c.addEventListener('click', () => {
+      const k = kunciPasanganC(i, j);
+      if (titikK.has(k)) titikK.delete(k); else titikK.add(k);
+      gambarKartesius();
+    });
+    svg.appendChild(c);
+  }));
+  document.getElementById('wadahKartesius').innerHTML = '';
+  document.getElementById('wadahKartesius').appendChild(svg);
+  cekKirim();
+}
+function aturPilihanB(ayah) {
+  bAadalahAyah = ayah; dipilih = null;
+  document.getElementById('pilihAyah').classList.toggle('aktif', ayah);
+  document.getElementById('pilihAnak').classList.toggle('aktif', !ayah);
+  gambarPanah();
+}
+function aturPilihanC(ayah) {
+  cXadalahAyah = ayah;
+  document.getElementById('pilihXAyah').classList.toggle('aktif', ayah);
+  document.getElementById('pilihXAnak').classList.toggle('aktif', !ayah);
+  document.getElementById('keteranganSumbu').textContent = ayah ? 'Sumbu X: ayah · Sumbu Y: anak' : 'Sumbu X: anak · Sumbu Y: ayah';
+  gambarKartesius();
+}
+document.getElementById('pilihAyah').addEventListener('click', () => aturPilihanB(true));
+document.getElementById('pilihAnak').addEventListener('click', () => aturPilihanB(false));
+document.getElementById('pilihXAyah').addEventListener('click', () => aturPilihanC(true));
+document.getElementById('pilihXAnak').addEventListener('click', () => aturPilihanC(false));
+gambarPanah(); gambarKartesius();
+['himpA', 'himpB', 'relasi', 'pasangan'].forEach(id => document.getElementById(id).addEventListener('input', cekKirim));
+function normNama(s) { return s.trim().toLowerCase().replace(/\s+/g, ' '); }
+function setNama(s) { return new Set(s.split(/[,;\n]/).map(normNama).filter(x => x)); }
+function samaSet(a, b) { return a.size === b.size && [...a].every(x => b.has(x)); }
+function kunci(id, ok, teks) {
+  const el = document.getElementById(id);
+  el.innerHTML = '<span class="' + (ok ? 'benar' : 'salah') + '">' + teks + '</span>';
+  el.style.display = 'block';
+}
+document.getElementById('kirim').addEventListener('click', () => {
+  const nama = document.getElementById('nama').value.trim();
+  if (!nama) { alert('Tulis nama kamu dulu ya.'); return; }
+  sudahKirim = true;
+  let benar = 0;
+  const setA = setNama(document.getElementById('himpA').value);
+  const setB = setNama(document.getElementById('himpB').value);
+  const setAyah = new Set(AYAH.map(normNama)), setAyahTanpaPak = new Set(AYAH.map(n => normNama(n.replace('Pak ', ''))));
+  const setAnak = new Set(ANAK.map(normNama));
+  const rel = normNama(document.getElementById('relasi').value);
+  const arah1 = (samaSet(setA, setAyah) || samaSet(setA, setAyahTanpaPak)) && samaSet(setB, setAnak) && rel === 'ayah dari';
+  const arah2 = samaSet(setA, setAnak) && (samaSet(setB, setAyah) || samaSet(setB, setAyahTanpaPak)) && rel === 'anak dari';
+  const okA = samaSet(setA, setAyah) || samaSet(setA, setAyahTanpaPak) || samaSet(setA, setAnak);
+  const okB = samaSet(setB, setAyah) || samaSet(setB, setAyahTanpaPak) || samaSet(setB, setAnak);
+  const okR = arah1 || arah2;
+  benar += (okA ? 1 : 0) + (okB ? 1 : 0) + (okR ? 1 : 0);
+  kunci('kA', okR, okR ? 'Benar!' : 'Jawaban yang benar: himpunan berisi Pak Idris, Pak Sugandar, Pak Qaim dan himpunan berisi Faisal, Abu, Riski, Sunaida, Firman, Wafi; relasinya "ayah dari" atau "anak dari" sesuai pilihanmu.');
+  const benarSet = new Set(PASANGAN_BENAR.map(p => p[0] + '-' + p[1]));
+  let okPanah = 0; panah.forEach(k => { if (benarSet.has(k)) okPanah++; });
+  benar += okPanah;
+  kunci('kB', okPanah === 6 && panah.size === 6, (okPanah === 6 && panah.size === 6) ? 'Benar!' : 'Panah yang benar ada 6: Pak Idris dengan Faisal, Abu, Riski; Pak Sugandar dengan Sunaida, Firman; Pak Qaim dengan Wafi.');
+  let okK = 0; titikK.forEach(k => { if (benarSet.has(k)) okK++; });
+  const aAdalahAyah = samaSet(setA, setAyah) || samaSet(setA, setAyahTanpaPak);
+  const aAdalahAnak = samaSet(setA, setAnak);
+  const sumbuTerbalik = (aAdalahAyah && !cXadalahAyah) || (aAdalahAnak && cXadalahAyah);
+  if (sumbuTerbalik) okK = 0;
+  benar += okK;
+  kunci('kC', okK === 6 && titikK.size === 6, (okK === 6 && titikK.size === 6) ? 'Benar!' : (sumbuTerbalik ? 'Perhatikan sumbunya: himpunan A seharusnya diletakkan pada sumbu X, dan himpunan B pada sumbu Y.' : 'Titik yang benar ada 6, pada pasangan ayah-anak yang sama seperti diagram panah.'));
+  const teksP = document.getElementById('pasangan').value;
+  const pasanganSiswa = new Set();
+  const re = /\(([^,()]+),([^()]+)\)/g; let m;
+  while ((m = re.exec(teksP)) !== null) {
+    const a = normNama(m[1]), b = normNama(m[2]);
+    const iaA = AYAH.findIndex(n => normNama(n) === a || normNama(n.replace('Pak ', '')) === a);
+    const iaB = AYAH.findIndex(n => normNama(n) === b || normNama(n.replace('Pak ', '')) === b);
+    const jaA = ANAK.findIndex(n => normNama(n) === a);
+    const jaB = ANAK.findIndex(n => normNama(n) === b);
+    if (iaA >= 0 && jaB >= 0) pasanganSiswa.add(iaA + '-' + jaB);
+    else if (jaA >= 0 && iaB >= 0) pasanganSiswa.add(iaB + '-' + jaA);
+  }
+  let okP = 0; pasanganSiswa.forEach(k => { if (benarSet.has(k)) okP++; });
+  benar += okP;
+  kunci('kD', okP === 6 && pasanganSiswa.size === 6, (okP === 6 && pasanganSiswa.size === 6) ? 'Benar!' : 'Pasangan berurutan yang benar: (Pak Idris, Faisal), (Pak Idris, Abu), (Pak Idris, Riski), (Pak Sugandar, Sunaida), (Pak Sugandar, Firman), (Pak Qaim, Wafi) — atau dibalik sesuai pilihan himpunan A-mu.');
+  const nilai = Math.round(benar / 21 * 100);
+  document.getElementById('nilai').textContent = nilai;
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '\u26a0\ufe0f Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  document.getElementById('kirim').style.display = 'none';
+  const isian = {};
+  isian[FORM.entry_nama] = 'SUSULAN|VIII-B|Tugas 10 \u2014 Penyajian Relasi|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : '');
+  isian[FORM.entry_nilai] = String(nilai);
+  const form = document.createElement('form');
+  form.method = 'POST'; form.action = FORM.url; form.target = 'kirimframe';
+  Object.entries(isian).forEach(([k, v]) => {
+    const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i);
+  });
+  document.body.appendChild(form); form.submit(); form.remove();
+});
+</script></body></html>
