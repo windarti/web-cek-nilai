@@ -10,9 +10,10 @@
   .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
   .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
-  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
-  label.opsi { display: block; padding: 10px 12px; border: 1px solid #d7e0ec; border-radius: 10px; margin: 6px 0; cursor: pointer; }
-  label.opsi:hover { background: #f4f8ff; }
+  input[type=text] { padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  #nama { width: 100%; }
+  .isian { width: 100%; }
+  .isian-inline { width: 56px; text-align: center; padding: 6px; margin: 0 4px; }
   button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
   button:disabled { background: #9db8e8; }
   .kunci { font-size: 14px; margin-top: 8px; }
@@ -30,48 +31,83 @@
   <div class="card">
     <h1>Tugas Susulan — Kelas VII</h1>
     <p class="sub">Tugas 7: Tugas Kertas</p>
-    <p class="sub">Menggantikan: Tugas 7 (Tugas Kertas). Kerjakan di buku dulu, lalu pilih jawaban akhirmu.</p>
+    <p class="sub">Menggantikan: Tugas 7 (Tugas Kertas).</p>
     <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
   </div>
   <div class="card">
-    <p><b>1.</b> Bruto sekarung beras 50 kg dengan tara 2%. Netonya adalah …</p>
-    <label class="opsi"><input type="radio" name="q1" value="0"> A. 48 kg</label>
-    <label class="opsi"><input type="radio" name="q1" value="1"> B. 49 kg</label>
-    <label class="opsi"><input type="radio" name="q1" value="2"> C. 49,5 kg</label>
-    <label class="opsi"><input type="radio" name="q1" value="3"> D. 51 kg</label>
+    <p><b>1.</b> Sebuah karung beras memiliki bruto 50 kg dan tara 2 kg. Neto karung beras tersebut adalah … kg (tuliskan angkanya saja)</p>
+    <input type="text" id="q1" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k1" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>2.</b> Neto sepeti buah 48 kg dengan tara 4% dari bruto. Bruto peti buah tersebut adalah …</p>
-    <label class="opsi"><input type="radio" name="q2" value="0"> A. 50 kg</label>
-    <label class="opsi"><input type="radio" name="q2" value="1"> B. 52 kg</label>
-    <label class="opsi"><input type="radio" name="q2" value="2"> C. 46 kg</label>
-    <label class="opsi"><input type="radio" name="q2" value="3"> D. 49,92 kg</label>
+    <p><b>2.</b> Sebuah kaleng biskuit memiliki neto 400 gram dan bruto 450 gram. Taranya adalah … gram</p>
+    <input type="text" id="q2" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k2" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>3.</b> Bruto sekarung gula 100 kg dengan tara 3%. Netonya adalah …</p>
-    <label class="opsi"><input type="radio" name="q3" value="0"> A. 97 kg</label>
-    <label class="opsi"><input type="radio" name="q3" value="1"> B. 103 kg</label>
-    <label class="opsi"><input type="radio" name="q3" value="2"> C. 96 kg</label>
-    <label class="opsi"><input type="radio" name="q3" value="3"> D. 98 kg</label>
+    <p><b>3.</b> Sebuah kotak kue memiliki tara 100 gram dan neto 900 gram. Brutonya adalah … gram</p>
+    <input type="text" id="q3" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k3" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>4.</b> Neto sekarung beras 95 kg dengan tara 5% dari bruto. Bruto beras tersebut adalah …</p>
-    <label class="opsi"><input type="radio" name="q4" value="0"> A. 100 kg</label>
-    <label class="opsi"><input type="radio" name="q4" value="1"> B. 99 kg</label>
-    <label class="opsi"><input type="radio" name="q4" value="2"> C. 90 kg</label>
-    <label class="opsi"><input type="radio" name="q4" value="3"> D. 105 kg</label>
+    <p><b>4.</b> Sebuah karung gula memiliki bruto 25 kg dan neto 24 kg. Persentase tara adalah …</p>
+    <input type="text" id="q4" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k4" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>5.</b> Tara sebuah kemasan 2 kg dari bruto 40 kg. Persentase taranya adalah …</p>
-    <label class="opsi"><input type="radio" name="q5" value="0"> A. 2%</label>
-    <label class="opsi"><input type="radio" name="q5" value="1"> B. 5%</label>
-    <label class="opsi"><input type="radio" name="q5" value="2"> C. 8%</label>
-    <label class="opsi"><input type="radio" name="q5" value="3"> D. 10%</label>
+    <p><b>5.</b> Sebuah paket memiliki bruto 3 kg dan tara 300 gram. Neto paket tersebut adalah … gram</p>
+    <input type="text" id="q5" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k5" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>6.</b> Tabungan sebesar Rp2.000.000 di bank dengan bunga 6% per tahun. Bunga setelah 1 tahun adalah … (tuliskan angkanya saja)</p>
+    <input type="text" id="q6" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k6" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>7.</b> Tabungan sebesar Rp2.000.000 di bank dengan bunga 6% per tahun. Bunga setelah 6 bulan adalah …</p>
+    <input type="text" id="q7" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k7" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>8.</b> Tabungan sebesar Rp1.000.000 di bank dengan bunga 5% per tahun. Total tabungan setelah 1 tahun adalah …</p>
+    <input type="text" id="q8" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k8" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>9.</b> Pinjaman sebesar Rp6.000.000 diangsur Rp500.000 per bulan. Lama angsuran adalah … bulan</p>
+    <input type="text" id="q9" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k9" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>10.</b> Pinjaman sebesar Rp3.600.000 diangsur Rp300.000 per bulan. Lama angsuran adalah … bulan</p>
+    <input type="text" id="q10" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k10" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>11.</b> Sebuah barang dibeli dengan harga Rp800.000. Dibayar uang muka Rp200.000, sisanya diangsur 6 bulan sama rata. Angsuran per bulan adalah …</p>
+    <input type="text" id="q11" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k11" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>12.</b> Sebuah kemeja seharga Rp150.000 mendapat diskon 20%. Harga setelah diskon adalah …</p>
+    <input type="text" id="q12" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k12" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>13.</b> Sebuah sepatu seharga Rp300.000 mendapat diskon 10%. Besarnya diskon adalah …</p>
+    <input type="text" id="q13" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k13" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>14.</b> Sebuah karung semen memiliki bruto 40 kg dan tara 5%. Taranya adalah … kg</p>
+    <input type="text" id="q14" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k14" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>15.</b> Tabungan sebesar Rp5.000.000 di bank dengan bunga 4% per tahun. Bunga setelah 3 bulan adalah …</p>
+    <input type="text" id="q15" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k15" style="display:none"></p>
   </div>
   <div class="card" id="hasil">
     <p class="sub">Nilaimu</p>
@@ -84,7 +120,7 @@
 </div>
 <iframe name="kirim" style="display:none"></iframe>
 <script>
-const KUNCI = [1, 0, 0, 0, 1];
+const KUNCI = [["48"], ["50"], ["1000"], ["4", "4%", "4 persen"], ["2700"], ["120000", "120.000", "rp120000", "rp120.000"], ["60000", "60.000", "rp60000", "rp60.000"], ["1050000", "1.050.000", "rp1050000", "rp1.050.000"], ["12"], ["12"], ["100000", "100.000", "rp100000", "rp100.000"], ["120000", "120.000", "rp120000", "rp120.000"], ["30000", "30.000", "rp30000", "rp30.000"], ["2"], ["50000", "50.000", "rp50000", "rp50.000"]];
 const KELAS = "VII";
 const BAB = "Tugas 7 — Tugas Kertas";
 let keluar = 0, sudahKirim = false;
@@ -97,6 +133,7 @@ document.addEventListener('visibilitychange', () => {
     p.style.display = 'block';
   }
 });
+function norm(s) { return (s || '').toString().toLowerCase().trim().replace(/−/g, '-').replace(/\s+/g, ' '); }
 const params = new URLSearchParams(location.search);
 const namaEl = document.getElementById('nama');
 if (params.get('nama')) namaEl.value = params.get('nama');
@@ -104,23 +141,22 @@ document.getElementById('selesai').addEventListener('click', () => {
   const nama = namaEl.value.trim();
   if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
   let benar = 0, kosong = 0;
-  KUNCI.forEach((k, i) => {
-    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
-    if (!sel) kosong++;
-    else if (Number(sel.value) === k) benar++;
+  KUNCI.forEach((ks, i) => {
+    const v = norm(document.getElementById('q' + (i+1)).value);
+    if (!v) kosong++;
+    else if (ks.includes(v)) benar++;
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim?')) return;
   sudahKirim = true;
   const nilai = Math.min(90, Math.round(benar / KUNCI.length * 100));
-  const huruf = ['A', 'B', 'C', 'D'];
-  KUNCI.forEach((k, i) => {
-    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
-    const ok = sel && Number(sel.value) === k;
+  KUNCI.forEach((ks, i) => {
+    const v = norm(document.getElementById('q' + (i+1)).value);
+    const ok = ks.includes(v);
     const el = document.getElementById('k' + (i+1));
     el.style.display = 'block';
     el.style.color = ok ? '#2e7d32' : '#c62828';
-    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + huruf[k];
-    document.querySelectorAll('input[name="q' + (i+1) + '"]').forEach(r => r.disabled = true);
+    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + ks[0];
+    document.getElementById('q' + (i+1)).disabled = true;
   });
   document.getElementById('skor').textContent = nilai;
   document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + KUNCI.length + ' soal.';
