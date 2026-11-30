@@ -120,7 +120,7 @@ document.getElementById('selesai').addEventListener('click', () => {
     const f = document.createElement('form');
     f.method = 'POST'; f.action = FORM.form_url; f.target = 'kirim';
     const isian = {};
-    isian[FORM.entry_nama] = 'SUSULAN|VIII-A|Tugas 3 \u2014 Barisan dan Deret Aritmetika|' + nama;
+    isian[FORM.entry_nama] = 'SUSULAN|VIII-A|Tugas 5 \u2014 Barisan dan Deret Geometri|' + nama;
     isian[FORM.entry_nilai] = nilai;
     Object.entries(isian).forEach(([k, v]) => {
       const inp = document.createElement('input');
