@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan IX-B — Tugas 8: Sebangun</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", Times, serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
+  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #9db8e8; }
+  .kunci { font-size: 14px; margin-top: 8px; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 4px; font-size: 0.85em; line-height: 1.15; }
+  .frac > span:first-child { border-bottom: 1px solid currentColor; }
+  sup { font-size: 0.75em; }
+  #hasil { display: none; text-align: center; }
+  #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  input { min-width: 0; }
+  .wrap, .card { max-width: 100%; }
+</style></head><body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Kelas IX-B</h1>
+    <p class="sub">Tugas 8: Sebangun</p>
+    <p class="sub">Remedial PH3 (Sebangun dan Kongruen). Kerjakan di buku dulu, lalu pilih jawaban akhirmu.</p>
+    <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 360 230" style="max-width:100%;height:auto"><rect x="15" y="10" width="60" height="80" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="45" y="55" font-size="14" text-anchor="middle">A</text><text x="45" y="105" font-size="12" text-anchor="middle">4 cm</text><text x="82" y="55" font-size="12">6 cm</text><rect x="120" y="10" width="110" height="70" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="175" y="50" font-size="14" text-anchor="middle">B</text><text x="175" y="95" font-size="12" text-anchor="middle">42 cm</text><text x="235" y="50" font-size="12">28 cm</text><rect x="280" y="10" width="60" height="60" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><text x="310" y="45" font-size="14" text-anchor="middle">C</text><text x="310" y="85" font-size="12" text-anchor="middle">3 cm</text><text x="345" y="45" font-size="12">3 cm</text><polygon points="45,120 15,165 45,210 75,165" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="45" y="168" font-size="14" text-anchor="middle">D</text><text x="30" y="145" font-size="11">80°</text><text x="52" y="168" font-size="11">100°</text><text x="2" y="145" font-size="11">3 m</text><text x="80" y="145" font-size="11">3 m</text><polygon points="175,120 145,165 175,210 205,165" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="175" y="168" font-size="14" text-anchor="middle">E</text><text x="160" y="145" font-size="11">70°</text><text x="150" y="168" font-size="11">110°</text><text x="132" y="145" font-size="11">3 m</text><text x="210" y="145" font-size="11">3 m</text><polygon points="310,130 265,165 310,200 355,165" fill="#fce7f3" stroke="#db2777" stroke-width="2"/><text x="310" y="168" font-size="14" text-anchor="middle">F</text><text x="318" y="165" font-size="11">70°</text><text x="288" y="188" font-size="11">110°</text><text x="258" y="140" font-size="11">50 cm</text><text x="325" y="140" font-size="11">50 cm</text></svg>
+    <p><b>1.</b> Perhatikan gambar A sampai I. Pasangan bangun yang sebangun adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q1" value="0"> A. A dengan B, C dengan G, E dengan F</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q1" value="1"> B. A dengan C, B dengan G</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q1" value="2"> C. D dengan E, A dengan I</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q1" value="3"> D. Semua sebangun</label>
+    <p class="kunci" id="k1" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>2.</b> Syarat dua bangun datar sebangun adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q2" value="0"> A. Sudut-sudut bersesuaian sama besar dan sisi-sisi bersesuaian sebanding</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q2" value="1"> B. Semua sisinya sama panjang</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q2" value="2"> C. Semua sudutnya sama besar saja</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q2" value="3"> D. Bentuk dan ukurannya sama persis</label>
+    <p class="kunci" id="k2" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>3.</b> Pasangan bangun berikut yang PASTI sebangun adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q3" value="0"> A. Dua persegi panjang</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q3" value="1"> B. Dua segitiga siku-siku</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q3" value="2"> C. Dua lingkaran</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q3" value="3"> D. Dua jajar genjang</label>
+    <p class="kunci" id="k3" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>4.</b> Persegi A (sisi 6 cm) sebangun dengan persegi B (sisi 9 cm). Perbandingan sisi A : B adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q4" value="0"> A. 3 : 2</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q4" value="1"> B. 2 : 3</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q4" value="2"> C. 1 : 2</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q4" value="3"> D. 9 : 6</label>
+    <p class="kunci" id="k4" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>5.</b> △ABC sebangun dengan △DEF. AB = 6 cm, DE = 9 cm, BC = 8 cm. Panjang EF adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q5" value="0"> A. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q5" value="1"> B. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q5" value="2"> C. 14 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q5" value="3"> D. 16 cm</label>
+    <p class="kunci" id="k5" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>6.</b> Dua persegi panjang sebangun. Panjang I = 12 cm, lebar I = 8 cm, panjang II = 18 cm. Lebar II adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q6" value="0"> A. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q6" value="1"> B. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q6" value="2"> C. 14 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q6" value="3"> D. 16 cm</label>
+    <p class="kunci" id="k6" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>7.</b> Segitiga PQR sebangun dengan STU. PQ/ST = 2/3. Jika QR = 10 cm, maka TU = …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q7" value="0"> A. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q7" value="1"> B. 15 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q7" value="2"> C. 20 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q7" value="3"> D. 25 cm</label>
+    <p class="kunci" id="k7" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>8.</b> Foto 4 cm × 6 cm diperbesar (sebangun) hingga lebarnya 12 cm. Panjangnya menjadi …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q8" value="0"> A. 16 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q8" value="1"> B. 18 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q8" value="2"> C. 20 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q8" value="3"> D. 24 cm</label>
+    <p class="kunci" id="k8" style="display:none"></p>
+  </div>
+  <div class="card">
+    
+    <p><b>9.</b> △KLM sebangun dengan △NOP. KL = 5 cm, NO = 15 cm, LM = 7 cm. Panjang OP adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q9" value="0"> A. 14 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q9" value="1"> B. 18 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q9" value="2"> C. 21 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q9" value="3"> D. 25 cm</label>
+    <p class="kunci" id="k9" style="display:none"></p>
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 320 170" style="max-width:100%;height:auto"><polygon points="30,140 110,140 30,50" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="65" y="155" font-size="12" text-anchor="middle">6 cm</text><text x="72" y="90" font-size="12">10 cm</text><polygon points="180,140 300,140 180,20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="240" y="155" font-size="12" text-anchor="middle">?</text><text x="242" y="72" font-size="12">15 cm</text></svg>
+    <p><b>10.</b> Dua segitiga siku-siku sebangun. Sisi miring I = 10 cm, sisi miring II = 15 cm. Jika salah satu sisi siku-siku I = 6 cm, sisi bersesuaiannya adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q10" value="0"> A. 8 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q10" value="1"> B. 9 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q10" value="2"> C. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q10" value="3"> D. 12 cm</label>
+    <p class="kunci" id="k10" style="display:none"></p>
+  </div>
+  <div class="card" id="hasil">
+    <p class="sub">Nilaimu</p>
+    <div id="skor">0</div>
+    <p id="benar" class="kecil"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <button id="selesai">Selesai — Kirim Nilai</button>
+</div>
+<iframe name="kirim" style="display:none"></iframe>
+<script>
+const KUNCI = [0, 0, 2, 1, 1, 1, 1, 1, 2, 1];
+const KELAS = "IX-A";
+const BAB = "PH3 — Remedial Sebangun dan Kongruen";
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '⚠️ Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaEl = document.getElementById('nama');
+if (params.get('nama')) namaEl.value = params.get('nama');
+document.getElementById('selesai').addEventListener('click', () => {
+  const nama = namaEl.value.trim();
+  if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
+  let benar = 0, kosong = 0;
+  KUNCI.forEach((k, i) => {
+    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+    if (!sel) kosong++;
+    else if (parseInt(sel.value) === k) benar++;
+  });
+  if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim?')) return;
+  sudahKirim = true;
+  const nilai = Math.min(90, Math.round(benar / KUNCI.length * 100));
+  KUNCI.forEach((k, i) => {
+    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+    const ok = sel && parseInt(sel.value) === k;
+    const el = document.getElementById('k' + (i+1));
+    el.style.display = 'block';
+    el.style.color = ok ? '#2e7d32' : '#c62828';
+    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + 'ABCD'[k];
+    document.querySelectorAll('input[name="q' + (i+1) + '"]').forEach(r => r.disabled = true);
+  });
+  document.getElementById('skor').textContent = nilai;
+  document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + KUNCI.length + ' soal.';
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '⚠️ Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  const btn = document.getElementById('selesai');
+  btn.disabled = true; btn.textContent = 'Sudah terkirim';
+  const f = document.createElement('form');
+  f.method = 'POST'; f.action = 'https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse'; f.target = 'kirim';
+  const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
+  add('entry.946061816', 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : ''));
+  add('entry.219594803', nilai);
+  document.body.appendChild(f); f.submit();
+});
+</script>
+</body></html>
