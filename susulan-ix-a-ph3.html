@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas Susulan IX-B — PH3: Sebangun dan Kongruen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", Times, serif; background: #f2f5f9; color: #1c2733; margin: 0; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(20,40,70,.08); margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5b6b7d; font-size: 14px; margin: 0 0 10px; }
+  input[type=text] { width: 100%; padding: 11px; border: 1px solid #c4d0de; border-radius: 10px; font-size: 16px; font-family: inherit; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { background: #9db8e8; }
+  .kunci { font-size: 14px; margin-top: 8px; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 4px; font-size: 0.85em; line-height: 1.15; }
+  .frac > span:first-child { border-bottom: 1px solid currentColor; }
+  sup { font-size: 0.75em; }
+  #hasil { display: none; text-align: center; }
+  #skor { font-size: 44px; font-weight: 800; color: #1f3b63; margin: 6px 0; }
+  .kecil { font-size: 13px; color: #5b6b7d; }
+  #peringatan { display: none; background: #fff3cd; border: 1px solid #e0a800; color: #664d03; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  input { min-width: 0; }
+  .wrap, .card { max-width: 100%; }
+</style></head><body>
+<div class="wrap">
+  <div id="peringatan"></div>
+  <div class="card">
+    <h1>Tugas Susulan — Kelas IX-B</h1>
+    <p class="sub">PH3: Sebangun dan Kongruen</p>
+    <p class="sub">Remedial PH3 (Sebangun dan Kongruen). Kerjakan di buku dulu, lalu pilih jawaban akhirmu.</p>
+    <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
+  </div>
+  <div class="card">
+    <p><b>1.</b> Dua bangun datar dikatakan sebangun jika …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q1" value="0"> A. luas kedua bangun sama besar</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q1" value="1"> B. sudut-sudut yang bersesuaian sama besar dan sisi-sisi yang bersesuaian sebanding</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q1" value="2"> C. keliling kedua bangun sama besar</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q1" value="3"> D. bentuk kedua bangun sama persis</label>
+    <p class="kunci" id="k1" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>2.</b> Pasangan bangun berikut yang SELALU sebangun adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q2" value="0"> A. dua persegi panjang</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q2" value="1"> B. dua segitiga siku-siku</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q2" value="2"> C. dua persegi</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q2" value="3"> D. dua jajar genjang</label>
+    <p class="kunci" id="k2" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>3.</b> Segitiga ABC sebangun dengan segitiga PQR. Jika ∠A = 50° dan ∠B = 65°, maka besar ∠R adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q3" value="0"> A. 50°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q3" value="1"> B. 65°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q3" value="2"> C. 75°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q3" value="3"> D. 115°</label>
+    <p class="kunci" id="k3" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>4.</b> Segitiga ABC kongruen dengan segitiga PQR. Jika AB = 9 cm, BC = 11 cm, dan AC = 7 cm, maka panjang PQ adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q4" value="0"> A. 7 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q4" value="1"> B. 9 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q4" value="2"> C. 11 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q4" value="3"> D. tidak dapat ditentukan</label>
+    <p class="kunci" id="k4" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>5.</b> Dua segitiga sebangun dengan perbandingan sisi 3 : 4. Jika sisi terpendek segitiga pertama 9 cm, maka sisi terpendek segitiga kedua adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q5" value="0"> A. 6 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q5" value="1"> B. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q5" value="2"> C. 16 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q5" value="3"> D. 24 cm</label>
+    <p class="kunci" id="k5" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>6.</b> Segitiga PQR sebangun dengan segitiga XYZ. Jika ∠P = 55° dan ∠Q = 60°, maka besar ∠Z adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q6" value="0"> A. 55°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q6" value="1"> B. 60°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q6" value="2"> C. 65°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q6" value="3"> D. 120°</label>
+    <p class="kunci" id="k6" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>7.</b> Segitiga bersisi 9 cm, 12 cm, dan 15 cm. Segitiga yang sebangun dengan segitiga tersebut adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q7" value="0"> A. bersisi 3 cm, 4 cm, dan 5 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q7" value="1"> B. bersisi 3 cm, 5 cm, dan 6 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q7" value="2"> C. bersisi 4 cm, 6 cm, dan 8 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q7" value="3"> D. bersisi 9 cm, 13 cm, dan 17 cm</label>
+    <p class="kunci" id="k7" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>8.</b> Segitiga bersisi 6 cm, 8 cm, dan 11 cm. Segitiga yang kongruen dengan segitiga tersebut adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q8" value="0"> A. bersisi 6 cm, 8 cm, dan 11 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q8" value="1"> B. bersisi 12 cm, 16 cm, dan 22 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q8" value="2"> C. bersisi 6 cm, 9 cm, dan 11 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q8" value="3"> D. bersisi 5 cm, 8 cm, dan 11 cm</label>
+    <p class="kunci" id="k8" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>9.</b> Dua bangun dikatakan kongruen jika …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q9" value="0"> A. bentuknya sama tetapi ukurannya berbeda</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q9" value="1"> B. sisi-sisi yang bersesuaian sama panjang dan sudut-sudut yang bersesuaian sama besar</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q9" value="2"> C. sudut-sudutnya sama besar saja</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q9" value="3"> D. luasnya sama saja</label>
+    <p class="kunci" id="k9" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>10.</b> Sebuah bangun diperbesar dengan faktor skala 4. Jika panjang salah satu sisi semula 3 cm, panjang sisi tersebut setelah diperbesar adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q10" value="0"> A. 7 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q10" value="1"> B. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q10" value="2"> C. 16 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q10" value="3"> D. 24 cm</label>
+    <p class="kunci" id="k10" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>11.</b> Segitiga ABC sebangun dengan segitiga DEF. Jika AB = 8 cm, DE = 12 cm, dan BC = 10 cm, maka panjang EF adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q11" value="0"> A. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q11" value="1"> B. 13 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q11" value="2"> C. 15 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q11" value="3"> D. 20 cm</label>
+    <p class="kunci" id="k11" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>12.</b> Persegi panjang ABCD sebangun dengan persegi panjang PQRS. Jika AB = 15 cm, PQ = 10 cm, dan BC = 9 cm, maka panjang QR adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q12" value="0"> A. 6 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q12" value="1"> B. 7 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q12" value="2"> C. 8 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q12" value="3"> D. 12 cm</label>
+    <p class="kunci" id="k12" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>13.</b> Pada segitiga ABC, DE sejajar BC. Jika AD = 6 cm, DB = 4 cm, dan AE = 9 cm, maka panjang EC adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q13" value="0"> A. 6 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q13" value="1"> B. 8 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q13" value="2"> C. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q13" value="3"> D. 13 cm</label>
+    <p class="kunci" id="k13" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>14.</b> Sebuah tiang bendera setinggi 8 m mempunyai bayangan 5 m. Pada saat yang sama, bayangan sebuah pohon 15 m. Tinggi pohon tersebut adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q14" value="0"> A. 20 m</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q14" value="1"> B. 22 m</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q14" value="2"> C. 24 m</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q14" value="3"> D. 25 m</label>
+    <p class="kunci" id="k14" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>15.</b> Trapesium ABCD sebangun dengan trapesium EFGH. Jika AB = 12 cm, EF = 18 cm, dan CD = 8 cm, maka panjang GH adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q15" value="0"> A. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q15" value="1"> B. 11 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q15" value="2"> C. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q15" value="3"> D. 14 cm</label>
+    <p class="kunci" id="k15" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>16.</b> Sebuah foto berukuran 3 cm × 5 cm diperbesar sehingga lebarnya menjadi 9 cm. Panjang foto setelah diperbesar adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q16" value="0"> A. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q16" value="1"> B. 13 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q16" value="2"> C. 15 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q16" value="3"> D. 18 cm</label>
+    <p class="kunci" id="k16" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>17.</b> Segitiga KLM kongruen dengan segitiga NOP. Jika KL = 7 cm dan NO bersesuaian dengan KL, maka panjang NO adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q17" value="0"> A. 5 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q17" value="1"> B. 7 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q17" value="2"> C. 9 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q17" value="3"> D. 12 cm</label>
+    <p class="kunci" id="k17" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>18.</b> Segitiga PQR sebangun dengan segitiga STU. Jika PQ = 10 cm, ST = 5 cm, dan QR = 14 cm, maka panjang TU adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q18" value="0"> A. 7 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q18" value="1"> B. 9 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q18" value="2"> C. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q18" value="3"> D. 28 cm</label>
+    <p class="kunci" id="k18" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>19.</b> Jajar genjang ABCD sebangun dengan jajar genjang EFGH. Jika AB = 12 cm, AD = 8 cm, dan EF = 9 cm, panjang EH adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q19" value="0"> A. 6 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q19" value="1"> B. 8 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q19" value="2"> C. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q19" value="3"> D. 16 cm</label>
+    <p class="kunci" id="k19" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>20.</b> Dua segitiga siku-siku sebangun. Segitiga pertama mempunyai sisi siku-siku 6 cm dan 8 cm serta sisi miring 10 cm. Segitiga kedua mempunyai sisi miring 20 cm. Sisi siku-siku terpendek segitiga kedua adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q20" value="0"> A. 10 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q20" value="1"> B. 12 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q20" value="2"> C. 14 cm</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q20" value="3"> D. 16 cm</label>
+    <p class="kunci" id="k20" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>21.</b> Segitiga ABC sebangun dengan segitiga DEF. Jika ∠A = 60° dan ∠B = 70°, maka besar ∠F adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q21" value="0"> A. 50°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q21" value="1"> B. 60°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q21" value="2"> C. 70°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q21" value="3"> D. 130°</label>
+    <p class="kunci" id="k21" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>22.</b> Segitiga KLM kongruen dengan segitiga NOP. Jika ∠K = 45° dan ∠L = 75°, maka besar ∠O adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q22" value="0"> A. 45°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q22" value="1"> B. 60°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q22" value="2"> C. 75°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q22" value="3"> D. 105°</label>
+    <p class="kunci" id="k22" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>23.</b> Jajar genjang ABCD sebangun dengan jajar genjang EFGH. Jika ∠A = 120°, maka besar ∠E adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q23" value="0"> A. 60°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q23" value="1"> B. 90°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q23" value="2"> C. 120°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q23" value="3"> D. 150°</label>
+    <p class="kunci" id="k23" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>24.</b> Segitiga ABC sebangun dengan segitiga ADE (DE sejajar BC). Jika ∠ABC = 55° dan ∠ACB = 65°, maka besar ∠AED adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q24" value="0"> A. 55°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q24" value="1"> B. 60°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q24" value="2"> C. 65°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q24" value="3"> D. 125°</label>
+    <p class="kunci" id="k24" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>25.</b> Segitiga ABC sebangun dengan segitiga DEF. Jika ∠A = 40° dan ∠B = 90°, maka besar ∠E adalah …</p>
+    <label style="display:block;padding:8px 0"><input type="radio" name="q25" value="0"> A. 40°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q25" value="1"> B. 50°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q25" value="2"> C. 90°</label>
+<label style="display:block;padding:8px 0"><input type="radio" name="q25" value="3"> D. 130°</label>
+    <p class="kunci" id="k25" style="display:none"></p>
+  </div>
+  <div class="card" id="hasil">
+    <p class="sub">Nilaimu</p>
+    <div id="skor">0</div>
+    <p id="benar" class="kecil"></p>
+    <p id="catatanKeluar" class="kecil" style="display:none;color:#664d03"></p>
+    <p class="kecil">Nilai ini terkirim ke Bu Windarti. Terima kasih sudah mengerjakan!</p>
+  </div>
+  <button id="selesai">Selesai — Kirim Nilai</button>
+</div>
+<iframe name="kirim" style="display:none"></iframe>
+<script>
+const KUNCI = [1, 2, 2, 1, 1, 2, 0, 0, 1, 1, 2, 0, 0, 2, 2, 2, 1, 0, 0, 1, 0, 2, 2, 2, 2];
+const KELAS = "IX-A";
+const BAB = "PH3 — Remedial Sebangun dan Kongruen";
+let keluar = 0, sudahKirim = false;
+document.addEventListener('visibilitychange', () => {
+  if (sudahKirim) return;
+  if (document.hidden) { keluar++; }
+  else if (keluar > 0) {
+    const p = document.getElementById('peringatan');
+    p.textContent = '⚠️ Kamu meninggalkan halaman kuis ' + keluar + ' kali. Catatan ini ikut terkirim ke Bu Windarti.';
+    p.style.display = 'block';
+  }
+});
+const params = new URLSearchParams(location.search);
+const namaEl = document.getElementById('nama');
+if (params.get('nama')) namaEl.value = params.get('nama');
+document.getElementById('selesai').addEventListener('click', () => {
+  const nama = namaEl.value.trim();
+  if (!nama) { alert('Tulis dulu namamu ya.'); namaEl.focus(); return; }
+  let benar = 0, kosong = 0;
+  KUNCI.forEach((k, i) => {
+    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+    if (!sel) kosong++;
+    else if (parseInt(sel.value) === k) benar++;
+  });
+  if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim?')) return;
+  sudahKirim = true;
+  const nilai = Math.min(90, Math.round(benar / KUNCI.length * 100));
+  KUNCI.forEach((k, i) => {
+    const sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+    const ok = sel && parseInt(sel.value) === k;
+    const el = document.getElementById('k' + (i+1));
+    el.style.display = 'block';
+    el.style.color = ok ? '#2e7d32' : '#c62828';
+    el.textContent = ok ? '✔ Benar' : '✘ Jawaban yang benar: ' + 'ABCD'[k];
+    document.querySelectorAll('input[name="q' + (i+1) + '"]').forEach(r => r.disabled = true);
+  });
+  document.getElementById('skor').textContent = nilai;
+  document.getElementById('benar').textContent = 'Benar ' + benar + ' dari ' + KUNCI.length + ' soal.';
+  if (keluar > 0) { const c = document.getElementById('catatanKeluar'); c.textContent = '⚠️ Kamu terdeteksi meninggalkan halaman kuis ' + keluar + ' kali selama mengerjakan. Catatan ini terkirim ke Bu Windarti.'; c.style.display = 'block'; }
+  document.getElementById('hasil').style.display = 'block';
+  const btn = document.getElementById('selesai');
+  btn.disabled = true; btn.textContent = 'Sudah terkirim';
+  const f = document.createElement('form');
+  f.method = 'POST'; f.action = 'https://docs.google.com/forms/d/e/1FAIpQLSdQjsSF0edq0LzMA7mmOsmyfFWHi0ydh2pGlpGwLqRvYwTPJA/formResponse'; f.target = 'kirim';
+  const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
+  add('entry.946061816', 'SUSULAN|' + KELAS + '|' + BAB + '|' + nama + (keluar > 0 ? ' [keluar ' + keluar + 'x]' : ''));
+  add('entry.219594803', nilai);
+  document.body.appendChild(f); f.submit();
+});
+</script>
+</body></html>

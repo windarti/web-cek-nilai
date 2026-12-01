@@ -582,6 +582,9 @@
         "Tugas 18": "susulan-viii-b-tugas18.html",
         "PH4": "susulan-viii-b-ph4.html"
       };
+      var PETA_SUSULAN_IX_A = {
+        "PH3": "susulan-ix-a-ph3.html?nama=<nama siswa>"
+      };
       var PETA_SUSULAN_IX_B = {
         "Tugas 1": "susulan-ix-b-tugas1.html?nama=<nama siswa>",
         "Tugas 3": "susulan-ix-b-tugas3.html?nama=<nama siswa>",
@@ -595,12 +598,15 @@
         "Tugas 11": "susulan-ix-b-tugas11.html?nama=<nama siswa>",
         "Tugas 12": "susulan-ix-b-tugas12.html?nama=<nama siswa>",
         "Tugas 13": "susulan-ix-b-tugas13.html?nama=<nama siswa>",
-        "PH1": "susulan-ix-b-ph1.html?nama=<nama siswa>"
+        "Tugas 14": "susulan-ix-b-tugas14.html?nama=<nama siswa>",
+        "PH1": "susulan-ix-b-ph1.html?nama=<nama siswa>",
+        "PH3": "susulan-ix-b-ph3.html?nama=<nama siswa>"
       };
       var PETA_SUSULAN_PER_KELAS = {
         "VII": PETA_SUSULAN_VII,
         "VIII-A": PETA_SUSULAN_VIII_A,
         "VIII-B": PETA_SUSULAN_VIII_B,
+        "IX-A": PETA_SUSULAN_IX_A,
         "IX-B": PETA_SUSULAN_IX_B
       };
       function tautanSusulan(namaKelas, jenis, namaSiswa) {
@@ -829,6 +835,19 @@
               tampilAda = false;
               teksTagihan = "Nilai PH4 kamu " + v + " — masih di bawah 65, jadi perlu diperbaiki lewat remedial. Kerjakan kuis remedial PH4: Persamaan Garis Lurus (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
             }
+            // Khusus kelas IX-A dan IX-B: nilai PH apa pun di bawah 70
+            // (selain kosong/0) tampil sebagai tagihan remedial, membuka
+            // kuis remedialnya bila sudah dipetakan. Nilai aslinya tetap
+            // dihitung dalam rata-rata seperti biasa.
+            var remedialPH9 = tampilAda && (kelas.nama === "IX-A" || kelas.nama === "IX-B") && k.jenis.indexOf("PH") === 0 && v < 70;
+            if (remedialPH9) {
+              tampilAda = false;
+              var adaKuisRemedial = !!tautanSusulan(kelas.nama, k.jenis, siswa.nama);
+              teksTagihan = "Nilai " + k.jenis + " kamu " + v + " — masih di bawah 70, jadi perlu diperbaiki lewat remedial." +
+                (adaKuisRemedial
+                  ? " Kerjakan kuis remedial " + k.jenis + " dengan menekan tombol Kerjakan Sekarang ya."
+                  : " Tanyakan kepada Bu Windarti untuk mengikuti remedial " + k.jenis + " ya.");
+            }
             var dikecualikan = kolomDikecualikan(k);
             if (ada) { jumlah += v; denomBab++; totalSkor += v; totalDenom++; if (!nol) { n++; totalN++; } }
             else if (!dikecualikan) { denomBab++; totalDenom++; }
@@ -872,7 +891,7 @@
               skor.textContent = v;
             } else if (teksTagihan) {
               skor.className = "skor kosong kosong-klik";
-              skor.textContent = remedialPH4 ? "nilai " + v + " · remedial" : "belum ada nilai";
+              skor.textContent = (remedialPH4 || remedialPH9) ? "nilai " + v + " · remedial" : "belum ada nilai";
 
               var petunjuk = document.createElement("span");
               petunjuk.className = "petunjuk-ketuk";
