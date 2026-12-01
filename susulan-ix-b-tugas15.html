@@ -30,27 +30,28 @@
   <div class="card">
     <h1>Tugas Susulan — Kelas IX-B</h1>
     <p class="sub">Tugas 15: Peluang Teoretis</p>
-    <p class="sub">Menggantikan: Tugas 12 (Kongruen). Kerjakan di buku dulu, lalu tuliskan jawaban akhirmu.</p>
+    <p class="sub">Menggantikan: Tugas 15 (Peluang Teoretis). Kerjakan di buku dulu, lalu tuliskan jawaban akhirmu.</p>
     <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
   </div>
-  <div class="card">
-    <p><b>Perhatikan gambar.</b> Diketahui △PQR ≅ △LKM dan m∠PQR = 50°. Tentukanlah:</p>
-    <p><svg viewBox="0 0 340 220" style="max-width:100%;height:auto"><polygon points="30,180 30,60 140,180" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M30,160 L50,160 L50,180" fill="none" stroke="#2563eb" stroke-width="1.5"/><text x="22" y="198" font-size="15" text-anchor="middle">P</text><text x="146" y="198" font-size="15" text-anchor="middle">Q</text><text x="30" y="50" font-size="15" text-anchor="middle">R</text><text x="2" y="125" font-size="13">8 cm</text><text x="92" y="112" font-size="13">10 cm</text><polygon points="330,60 330,180 220,60" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><path d="M330,80 L310,80 L310,60" fill="none" stroke="#16a34a" stroke-width="1.5"/><text x="336" y="52" font-size="15" text-anchor="middle">L</text><text x="336" y="198" font-size="15" text-anchor="middle">K</text><text x="214" y="52" font-size="15" text-anchor="middle">M</text></svg></p>
-  </div>
-  <div class="card">
-    <p><b>a.</b> Sebuah dadu dilempar 1 kali. Tentukan peluang muncul mata dadu ganjil. (tulis dalam bentuk pecahan, contoh 1/2)</p>
+    <div class="card">
+    <p><b>1.</b> Sebuah dadu dilempar 1 kali. Tentukan peluang muncul mata dadu ganjil. (tulis dalam bentuk pecahan, contoh 1/2)</p>
     <input type="text" id="q1" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k1" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>b.</b> 2 keping uang logam dilempar bersama-sama 1 kali. Tentukan peluang muncul 2 sisi gambar.</p>
+    <p><b>2.</b> 2 keping uang logam dilempar bersama-sama 1 kali. Tentukan peluang muncul 2 sisi gambar.</p>
     <input type="text" id="q2" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k2" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>c.</b> Sebuah kotak berisi 4 kelereng putih dan 6 kelereng hitam. Jika diambil 1 kelereng secara acak, tentukan peluang terambilnya kelereng hitam.</p>
+    <p><b>3.</b> Sebuah kotak berisi 4 kelereng putih dan 6 kelereng hitam. Jika diambil 1 kelereng secara acak, tentukan peluang terambilnya kelereng hitam.</p>
     <input type="text" id="q3" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k3" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>4.</b> Sebuah dadu dilempar 1 kali. Tentukan peluang muncul mata dadu lebih dari 4.</p>
+    <input type="text" id="q4" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k4" style="display:none"></p>
   </div>
   <div class="card" id="hasil">
     <p class="sub">Nilaimu</p>
@@ -63,7 +64,7 @@
 </div>
 <iframe name="kirim" style="display:none"></iframe>
 <script>
-const KUNCI = [["1/2", "3/6"], ["1/4"], ["3/5", "6/10"]];
+const KUNCI = [["1/2", "3/6"], ["1/4"], ["3/5", "6/10"], ["1/3", "2/6"]];
 const KELAS = "IX-B";
 const BAB = "Tugas 15 — Peluang Teoretis";
 let keluar = 0, sudahKirim = false;
