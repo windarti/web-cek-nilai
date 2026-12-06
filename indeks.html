@@ -563,7 +563,8 @@
         "Tugas 15": "susulan-viii-a-tugas15.html",
         "Tugas 16": "susulan-viii-a-tugas16.html",
         "Tugas 17": "susulan-viii-a-tugas17.html",
-        "PH4": "susulan-viii-a-ph4.html"
+        "PH4": "susulan-viii-a-ph4.html",
+        "PH5": "susulan-viii-a-ph5.html"
       };
       var PETA_SUSULAN_VIII_B = {
         "Tugas 1": "susulan-viii-b-tugas1.html",
@@ -580,7 +581,8 @@
         "Tugas 15": "susulan-viii-b-tugas15.html",
         "Tugas 16": "susulan-viii-b-tugas16.html",
         "Tugas 18": "susulan-viii-b-tugas18.html",
-        "PH4": "susulan-viii-b-ph4.html"
+        "PH4": "susulan-viii-b-ph4.html",
+        "PH5": "susulan-viii-b-ph5.html"
       };
       var PETA_SUSULAN_IX_A = {
         "Tugas 2": "susulan-ix-a-tugas2.html?nama=<nama siswa>",
@@ -848,14 +850,19 @@
               if (Object.prototype.hasOwnProperty.call(tagihanMap, k.jenis)) teksTagihan = tagihanMap[k.jenis];
               else if (nol && k.adaTagihan && k.tagihan) teksTagihan = k.tagihan;
             }
-            // Khusus PH4 kelas VIII-A dan VIII-B: nilai di bawah 65 (selain
-            // kosong/0) tampil sebagai tagihan remedial. Nilai aslinya tetap
-            // dihitung dalam rata-rata seperti biasa — hanya tampilan selnya
-            // yang berubah.
+            // Khusus PH4 dan PH5 kelas VIII-A dan VIII-B: nilai di bawah 65
+            // (selain kosong/0) tampil sebagai tagihan remedial. Nilai
+            // aslinya tetap dihitung dalam rata-rata seperti biasa — hanya
+            // tampilan selnya yang berubah.
             var remedialPH4 = tampilAda && (kelas.nama === "VIII-A" || kelas.nama === "VIII-B") && k.jenis === "PH4" && v < 65;
             if (remedialPH4) {
               tampilAda = false;
               teksTagihan = "Nilai PH4 kamu " + v + " — masih di bawah 65, jadi perlu diperbaiki lewat remedial. Kerjakan kuis remedial PH4: Persamaan Garis Lurus (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
+            }
+            var remedialPH5 = tampilAda && (kelas.nama === "VIII-A" || kelas.nama === "VIII-B") && k.jenis === "PH5" && v < 65;
+            if (remedialPH5) {
+              tampilAda = false;
+              teksTagihan = "Nilai PH5 kamu " + v + " — masih di bawah 65, jadi perlu diperbaiki lewat remedial. Kerjakan kuis remedial PH5: Sistem Persamaan Linear Dua Variabel (SPLDV) (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
             }
             // Khusus kelas IX-A dan IX-B: nilai PH apa pun di bawah 70
             // (selain kosong/0) tampil sebagai tagihan remedial, membuka
@@ -913,7 +920,7 @@
               skor.textContent = v;
             } else if (teksTagihan) {
               skor.className = "skor kosong kosong-klik";
-              skor.textContent = (remedialPH4 || remedialPH9) ? "nilai " + v + " · remedial" : "belum ada nilai";
+              skor.textContent = (remedialPH4 || remedialPH5 || remedialPH9) ? "nilai " + v + " · remedial" : "belum ada nilai";
 
               var petunjuk = document.createElement("span");
               petunjuk.className = "petunjuk-ketuk";
