@@ -547,7 +547,8 @@
         "Tugas 12": "susulan-vii-tugas12.html?nama=<nama siswa>",
         "Tugas 13": "game-aljabar.html",
         "Tugas 14": "susulan-vii-tugas14.html?nama=<nama siswa>",
-        "Tugas 15": "susulan-vii-tugas15.html"
+        "Tugas 15": "susulan-vii-tugas15.html",
+        "PH4": "susulan-vii-ph4.html?nama=<nama siswa>"
       };
       var PETA_SUSULAN_VIII_A = {
         "Tugas 3": "susulan-viii-a-tugas3-esai.html",
@@ -877,6 +878,18 @@
                   ? " Kerjakan kuis remedial " + k.jenis + " dengan menekan tombol Kerjakan Sekarang ya."
                   : " Tanyakan kepada Bu Windarti untuk mengikuti remedial " + k.jenis + " ya.");
             }
+            // Khusus PH4 kelas VII: nilai di bawah KKM 60 tampil sebagai
+            // tagihan remedial, dan PH4 yang masih kosong (belum ada nilai
+            // atau 0) juga tampil sebagai tagihan remedial — keduanya
+            // membuka kuis remedial PH4. Nilai aslinya tetap dihitung
+            // dalam rata-rata seperti biasa.
+            var remedialPH4VII = tampilAda && kelas.nama === "VII" && k.jenis === "PH4" && v < KKM;
+            if (remedialPH4VII) {
+              tampilAda = false;
+              teksTagihan = "Nilai PH4 kamu " + v + " — masih di bawah KKM " + KKM + ", jadi perlu diperbaiki lewat remedial. Kerjakan kuis remedial PH4: Persamaan dan Pertidaksamaan Linear Satu Variabel (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
+            } else if (kelas.nama === "VII" && k.jenis === "PH4" && !tampilAda) {
+              teksTagihan = "Nilai PH4 kamu belum ada — kerjakan kuis remedial PH4: Persamaan dan Pertidaksamaan Linear Satu Variabel (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
+            }
             var dikecualikan = kolomDikecualikan(k);
             if (ada) { jumlah += v; denomBab++; totalSkor += v; totalDenom++; if (!nol) { n++; totalN++; } }
             else if (!dikecualikan) { denomBab++; totalDenom++; }
@@ -920,7 +933,7 @@
               skor.textContent = v;
             } else if (teksTagihan) {
               skor.className = "skor kosong kosong-klik";
-              skor.textContent = (remedialPH4 || remedialPH5 || remedialPH9) ? "nilai " + v + " · remedial" : "belum ada nilai";
+              skor.textContent = (remedialPH4 || remedialPH5 || remedialPH9 || remedialPH4VII) ? "nilai " + v + " · remedial" : "belum ada nilai";
 
               var petunjuk = document.createElement("span");
               petunjuk.className = "petunjuk-ketuk";
