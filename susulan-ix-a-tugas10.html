@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tugas Susulan IX-A — Tugas 10: Peluang Teoretis</title>
+<title>Tugas Susulan IX-A — Tugas 10: Segitiga Sebangun</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -29,29 +29,38 @@
   <div id="peringatan"></div>
   <div class="card">
     <h1>Tugas Susulan — Kelas IX-A</h1>
-    <p class="sub">Tugas 10: Peluang Teoretis</p>
-    <p class="sub">Menggantikan: Tugas 10 (Peluang Teoretis). Kerjakan di buku dulu, lalu tuliskan jawaban akhirmu.</p>
+    <p class="sub">Tugas 10: Segitiga Sebangun</p>
+    <p class="sub">Menggantikan: Tugas 10 (Segitiga Sebangun). Kerjakan di buku dulu, lalu tuliskan jawaban akhirmu.</p>
     <input type="text" id="nama" placeholder="Nama lengkapmu" autocomplete="name">
   </div>
-    <div class="card">
-    <p><b>1.</b> Sebuah dadu dilempar 1 kali. Tentukan peluang muncul mata dadu ganjil. (tulis dalam bentuk pecahan, contoh 1/2)</p>
+  <div class="card">
+    <p><b>Perhatikan gambar.</b> Pada segitiga ABC, titik E terletak pada sisi AC dan titik F pada sisi BC. Garis EF sejajar dengan AB.</p>
+    <p><svg viewBox="0 0 340 230" style="max-width:100%;height:auto"><polygon points="170,30 40,190 300,190" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><line x1="92" y1="126" x2="248" y2="126" stroke="#16a34a" stroke-width="2.5"/><text x="170" y="22" font-size="16" text-anchor="middle">C</text><text x="34" y="212" font-size="16" text-anchor="middle">A</text><text x="306" y="212" font-size="16" text-anchor="middle">B</text><text x="78" y="122" font-size="16" text-anchor="middle">E</text><text x="262" y="122" font-size="16" text-anchor="middle">F</text></svg></p>
+  </div>
+  <div class="card">
+    <p><b>a.</b> Hitunglah panjang sisi yang ditanyakan. Pada segitiga ABC, EF sejajar AB. CF = 4 cm, FB = 4 cm, EF = 3 cm. Panjang AB adalah … cm</p>
     <input type="text" id="q1" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k1" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>2.</b> 2 keping uang logam dilempar bersama-sama 1 kali. Tentukan peluang muncul 2 sisi gambar.</p>
+    <p><b>b.</b> Hitunglah panjang sisi yang ditanyakan. Pada segitiga ABC, EF sejajar AB. EF = 5 cm, AB = 10 cm, FB = 3 cm. Panjang CF adalah … cm</p>
     <input type="text" id="q2" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k2" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>3.</b> Sebuah kotak berisi 4 kelereng putih dan 6 kelereng hitam. Jika diambil 1 kelereng secara acak, tentukan peluang terambilnya kelereng hitam.</p>
+    <p><b>c.</b> Hitunglah panjang sisi yang ditanyakan. Pada segitiga ABC, EF sejajar AB. CF = 6 cm, FB = 3 cm, EF = 4 cm. Panjang AB adalah … cm</p>
     <input type="text" id="q3" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k3" style="display:none"></p>
   </div>
   <div class="card">
-    <p><b>4.</b> Sebuah dadu dilempar 1 kali. Tentukan peluang muncul mata dadu lebih dari 4.</p>
+    <p><b>d.</b> Tinggi tongkat sesungguhnya adalah 2 m dan panjang bayangannya 6 m. Jika panjang bayangan pohon adalah 21 m, tentukan tinggi pohon. (tuliskan angkanya saja)</p>
     <input type="text" id="q4" class="isian" placeholder="Jawabanmu">
     <p class="kunci" id="k4" style="display:none"></p>
+  </div>
+  <div class="card">
+    <p><b>e.</b> Tinggi tongkat sesungguhnya adalah 4 m dan panjang bayangannya 8 m. Jika panjang bayangan pohon adalah 30 m, tentukan tinggi pohon.</p>
+    <input type="text" id="q5" class="isian" placeholder="Jawabanmu">
+    <p class="kunci" id="k5" style="display:none"></p>
   </div>
   <div class="card" id="hasil">
     <p class="sub">Nilaimu</p>
@@ -64,9 +73,9 @@
 </div>
 <iframe name="kirim" style="display:none"></iframe>
 <script>
-const KUNCI = [["1/2", "3/6"], ["1/4"], ["3/5", "6/10"], ["1/3", "2/6"]];
+const KUNCI = [["6"], ["3"], ["6"], ["7"], ["15"]];
 const KELAS = "IX-A";
-const BAB = "Tugas 10 — Peluang Teoretis";
+const BAB = "Tugas 10 — Segitiga Sebangun";
 let keluar = 0, sudahKirim = false;
 document.addEventListener('visibilitychange', () => {
   if (sudahKirim) return;
