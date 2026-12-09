@@ -548,9 +548,13 @@
         "Tugas 13": "game-aljabar.html",
         "Tugas 14": "susulan-vii-tugas14.html?nama=<nama siswa>",
         "Tugas 15": "susulan-vii-tugas15.html",
+        "PH2": "susulan-vii-ph2.html?nama=<nama siswa>",
+        "PH3": "susulan-vii-ph3.html?nama=<nama siswa>",
         "PH4": "susulan-vii-ph4.html?nama=<nama siswa>"
       };
       var PETA_SUSULAN_VIII_A = {
+        "PH1": "susulan-viii-a-ph1.html",
+        "PH2": "susulan-viii-a-ph2.html",
         "Tugas 3": "susulan-viii-a-tugas3-esai.html",
         "Tugas 5": "susulan-viii-a-tugas5-esai.html",
         "Tugas 6": "susulan-viii-a-tugas6.html",
@@ -570,6 +574,9 @@
         "PH5": "susulan-viii-a-ph5.html"
       };
       var PETA_SUSULAN_VIII_B = {
+        "PH1": "susulan-viii-b-ph1.html",
+        "PH2": "susulan-viii-b-ph2.html",
+        "PH3": "susulan-viii-b-ph3.html",
         "Tugas 1": "susulan-viii-b-tugas1.html",
         "Tugas 4": "susulan-viii-b-tugas4.html",
         "Tugas 5": "susulan-viii-b-tugas5.html",
@@ -636,6 +643,16 @@
         "VIII-B": PETA_SUSULAN_VIII_B,
         "IX-A": PETA_SUSULAN_IX_A,
         "IX-B": PETA_SUSULAN_IX_B
+      };
+      // PH lama kelas VII dan VIII yang nilai di bawah KKM-nya tampil
+      // sebagai tagihan remedial (KKM VII 60, KKM VIII 65). Nilai adalah
+      // topik kuis remedialnya; tautannya ada di peta susulan di atas.
+      // PH1 kelas VII dikecualikan: nilai PH1 VII yang tampil sudah
+      // hasil remedial sebelumnya, jadi tidak perlu remedial lagi.
+      var REMEDIAL_PH_LAMA = {
+        "VII": { "PH2": "Aritmetika Sosial", "PH3": "Aljabar" },
+        "VIII-A": { "PH1": "Pola Bilangan", "PH2": "Koordinat Kartesius" },
+        "VIII-B": { "PH1": "Pola Bilangan", "PH2": "Koordinat Kartesius", "PH3": "Relasi dan Fungsi" }
       };
       function tautanSusulan(namaKelas, jenis, namaSiswa) {
         if (!namaSiswa) return null;
@@ -894,6 +911,19 @@
             } else if (kelas.nama === "VII" && k.jenis === "PH4" && !tampilAda) {
               teksTagihan = "Nilai PH4 kamu belum ada — kerjakan kuis remedial PH4: Persamaan dan Pertidaksamaan Linear Satu Variabel (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
             }
+            // PH lama kelas VII (PH2–PH3; PH1 dikecualikan karena
+            // nilainya sudah hasil remedial sebelumnya) dan VIII
+            // (VIII-A: PH1–PH2; VIII-B: PH1–PH3): nilai di bawah KKM
+            // (VII 60, VIII 65) tampil sebagai tagihan remedial yang
+            // membuka kuis remedialnya. Nilai aslinya tetap dihitung
+            // dalam rata-rata seperti biasa — hanya tampilan selnya
+            // yang berubah.
+            var petaRemLama = REMEDIAL_PH_LAMA[kelas.nama];
+            var remedialPHLama = tampilAda && !!petaRemLama && !!petaRemLama[k.jenis] && v < KKM;
+            if (remedialPHLama) {
+              tampilAda = false;
+              teksTagihan = "Nilai " + k.jenis + " kamu " + v + " — masih di bawah KKM " + KKM + ", jadi perlu diperbaiki lewat remedial. Kerjakan kuis remedial " + k.jenis + ": " + petaRemLama[k.jenis] + " (15 soal pilihan ganda) dengan menekan tombol Kerjakan Sekarang ya.";
+            }
             var dikecualikan = kolomDikecualikan(k);
             if (ada) { jumlah += v; denomBab++; totalSkor += v; totalDenom++; if (!nol) { n++; totalN++; } }
             else if (!dikecualikan) { denomBab++; totalDenom++; }
@@ -937,7 +967,7 @@
               skor.textContent = v;
             } else if (teksTagihan) {
               skor.className = "skor kosong kosong-klik";
-              skor.textContent = (remedialPH4 || remedialPH5 || remedialPH9 || remedialPH4VII) ? "nilai " + v + " · remedial" : "belum ada nilai";
+              skor.textContent = (remedialPH4 || remedialPH5 || remedialPH9 || remedialPH4VII || remedialPHLama) ? "nilai " + v + " · remedial" : "belum ada nilai";
 
               var petunjuk = document.createElement("span");
               petunjuk.className = "petunjuk-ketuk";
