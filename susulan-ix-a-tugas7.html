@@ -127,7 +127,22 @@ document.addEventListener('visibilitychange', () => {
     p.style.display = 'block';
   }
 });
-function norm(s) { return (s || '').toString().toLowerCase().trim().replace(/segitiga/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+function norm(s) {
+  let t = (s || '').toString().toLowerCase().trim()
+    .replace(/segitiga/g, ' ').replace(/\bsudut\b/g, ' ')
+    .replace(/&/g, ' dan ').replace(/\bdan\b/g, ' ')
+    .replace(/\s*([,;\-])\s*/g, '$1').replace(/\s+/g, ' ')
+    .replace(/\.\s*$/, '').trim();
+  t = t.replace(/\b[a-z]{2}\b/g, function(w) { return w.split('').sort().join(''); });
+  if (t.indexOf(',') >= 0) {
+    t = t.split(',').map(function(seg) {
+      seg = seg.trim();
+      const p = seg.split(' dengan ');
+      return p.length === 2 ? p.map(function(x){return x.trim();}).sort().join(' dengan ') : seg;
+    }).filter(Boolean).sort().join(',');
+  }
+  return t;
+}
 const params = new URLSearchParams(location.search);
 const namaEl = document.getElementById('nama');
 if (params.get('nama')) namaEl.value = params.get('nama');
@@ -138,14 +153,14 @@ document.getElementById('selesai').addEventListener('click', () => {
   KUNCI.forEach((ks, i) => {
     const v = norm(document.getElementById('q' + (i+1)).value);
     if (!v) kosong++;
-    else if (ks.includes(v)) benar++;
+    else if (ks.some(function(k) { return norm(k) === v; })) benar++;
   });
   if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim?')) return;
   sudahKirim = true;
   const nilai = Math.min(90, Math.round(benar / KUNCI.length * 100));
   KUNCI.forEach((ks, i) => {
     const v = norm(document.getElementById('q' + (i+1)).value);
-    const ok = ks.includes(v);
+    const ok = ks.some(function(k) { return norm(k) === v; });
     const el = document.getElementById('k' + (i+1));
     el.style.display = 'block';
     el.style.color = ok ? '#2e7d32' : '#c62828';
