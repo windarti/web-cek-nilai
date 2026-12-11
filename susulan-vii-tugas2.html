@@ -89,7 +89,7 @@
     }
   });
   function setDari(s) {
-    return s.replace(/−/g, "-").replace(/[{}]/g, "").split(",").map(function(x) { return x.replace(/\s/g, ""); }).filter(function(x) { return x !== ""; }).sort();
+    return s.replace(/−/g, "-").replace(/[{}]/g, "").replace(/0[,.]6/g, "0§6").split(",").map(function(x) { return x.replace(/\s/g, "").replace("0§6", "0,6"); }).filter(function(x) { return x !== ""; }).sort();
   }
   function kirim() {
     const nama = document.getElementById("nama").value.trim();
